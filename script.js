@@ -162,6 +162,20 @@ const experts = {
     ],
     tags:['Solopreneurs & TPE','Confiance & légitimité','Temps & priorités','Développement commercial','Prospection','Visibilité avec l\'IA','Management de petits groupes','Franchise & réseaux','Formation à distance']
   },
+  julien: {
+    photo:'Julien-Vincent.png',
+    name:'Julien Vincent',
+    role:"Formateur-coach en management · Consultant en transformation managériale",
+    location:'Rennes (Ille-et-Vilaine)',
+    bio:[
+      "Professionnel de la formation et de l'accompagnement depuis plus de 16 ans, Julien intervient auprès des dirigeants, managers et équipes pour faire évoluer les pratiques managériales et développer des fonctionnements plus clairs, plus autonomes et plus coopératifs.",
+      "Formateur, coordinateur, ingénieur pédagogique, conseiller formation B2B puis account manager, il a développé une vision complète des projets d'accompagnement : identifier les enjeux de l'organisation, clarifier les besoins, concevoir une réponse sur mesure, accompagner sa mise en œuvre et mesurer ses effets sur le terrain.",
+      "Aujourd'hui, il conçoit et anime des formations-actions, des coachings individuels et des accompagnements collectifs autour du management, du leadership, de la communication et de la coopération. Son approche est participative, expérientielle et directement reliée aux situations vécues par les participants.",
+      "Créateur de la Méthode ÉLANC(E)™, Julien accompagne les prises de conscience, la mise en mouvement et l'incarnation durable des changements. Sa boussole managériale — Clarté, Cohérence, Action, Résultats — permet de transformer les enjeux de l'organisation en actions concrètes et en progrès mesurables.",
+      "« Créer le déclic. Expérimenter sur le terrain. Mesurer les effets. Incarner le changement. C'est ainsi qu'une transformation devient durable. »"
+    ],
+    tags:['Transformation managériale','Leadership et management de proximité','Coaching de dirigeants et de managers','Communication, feedback et coopération','Formation-action et intelligence collective']
+  },
   vivitra: {
     photo:'Vivitra-Kirouba.png',
     name:'Vivitra Kirouba',
@@ -283,6 +297,7 @@ var expertsGeo = {
   remi:     { lat: 43.2965, lon: 5.3898,  zoom: 9,  ville: "Marseille (Empreinte Verticale)" },
   melaniea: { lat: 45.8992, lon: 6.1294,  zoom: 9,  ville: "Haute-Savoie" },
   vivitra:  { lat: 48.7016, lon: 2.4163,  zoom: 10, ville: "Vigneux-sur-Seine (Essonne)" },
+  julien:   { lat: 48.1173, lon: -1.6778, zoom: 10, ville: "Rennes (Ille-et-Vilaine)" },
   dorothee: { lat: 50.6365, lon: 3.0700,  zoom: 8,  ville: "Lille (Hauts-de-France) · et en visio" }
 };
 
@@ -352,6 +367,20 @@ function openMap(activeId){
       html += '</div>';
       var marker = L.marker([gr.lat, gr.lon], { icon: buildMarkerIcon(hasActive, ids.length), zIndexOffset: hasActive ? 1000 : 0 }).addTo(expertsMap);
       marker.bindPopup(html, { maxWidth: 260 });
+      // Ouverture au survol : la liste des experts de la ville s'affiche sans clic
+      var hideT = null;
+      function cancelHide(){ if(hideT){ clearTimeout(hideT); hideT = null; } }
+      function scheduleHide(){ cancelHide(); hideT = setTimeout(function(){ marker.closePopup(); }, 350); }
+      marker.on('mouseover', function(){ cancelHide(); marker.openPopup(); });
+      marker.on('mouseout', scheduleHide);
+      marker.on('popupopen', function(ev){
+        var el = ev.popup.getElement();
+        if(el && !el._hoverBound){
+          el._hoverBound = true;
+          el.addEventListener('mouseenter', cancelHide);
+          el.addEventListener('mouseleave', scheduleHide);
+        }
+      });
       if(hasActive) marker.openPopup();
       expertsMapMarkers.push(marker);
     });
