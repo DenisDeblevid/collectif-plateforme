@@ -1,4 +1,4 @@
-/* Source unique du catalogue Agir avec NORIA. Ajouter une formation = ajouter un objet à courses. */
+/* Source unique du catalogue Agir avec NORIA (formations, ateliers, coaching, conseil RH). Ajouter une offre = ajouter un objet à courses. */
 window.NORIA_DATA = {
   "categories": [
     [
@@ -24,10 +24,15 @@ window.NORIA_DATA = {
     [
       "pedagogie",
       "Pédagogie & Transmission des compétences"
+    ],
+    [
+      "rh",
+      "Ressources humaines & recrutement"
     ]
   ],
   "courses": [
     {
+      "type": "formation",
       "id": "devenir-manager",
       "title": "Devenir Manager",
       "expert": "Florian Dhaussy",
@@ -55,6 +60,7 @@ window.NORIA_DATA = {
       "taxNote": "Tarifs HT."
     },
     {
+      "type": "formation",
       "id": "feedback-mindset",
       "title": "Feedback Mindset",
       "expert": "Florian Dhaussy",
@@ -82,6 +88,7 @@ window.NORIA_DATA = {
       "taxNote": "Tarifs HT."
     },
     {
+      "type": "formation",
       "id": "relation-commerciale",
       "title": "Relation commerciale",
       "expert": "Florian Dhaussy",
@@ -109,6 +116,7 @@ window.NORIA_DATA = {
       "taxNote": "Tarifs HT."
     },
     {
+      "type": "formation",
       "id": "savoir-transmettre",
       "title": "Savoir transmettre",
       "expert": "Florian Dhaussy",
@@ -136,6 +144,7 @@ window.NORIA_DATA = {
       "taxNote": "Tarifs HT."
     },
     {
+      "type": "formation",
       "id": "premiers-pas-de-formateur",
       "title": "Premiers pas de formateur",
       "expert": "Florian Dhaussy",
@@ -163,6 +172,7 @@ window.NORIA_DATA = {
       "taxNote": "Tarifs HT."
     },
     {
+      "type": "formation",
       "id": "transmettre-les-competences-en-entreprise",
       "title": "Transmettre les compétences en entreprise",
       "expert": "Florian Dhaussy",
@@ -190,6 +200,7 @@ window.NORIA_DATA = {
       "taxNote": "Tarifs HT."
     },
     {
+      "type": "formation",
       "id": "manager-avec-lia",
       "title": "Manager avec l’IA",
       "expert": "Florian Dhaussy",
@@ -218,6 +229,7 @@ window.NORIA_DATA = {
       "taxNote": "Tarifs HT."
     },
     {
+      "type": "formation",
       "id": "integrer-microsoft-copilot-chat-dans-son-quotidien-professionnel",
       "title": "Intégrer Microsoft Copilot Chat dans son quotidien professionnel",
       "expert": "Florian Dhaussy",
@@ -245,6 +257,7 @@ window.NORIA_DATA = {
       "taxNote": "Tarifs HT."
     },
     {
+      "type": "formation",
       "id": "lever-les-freins",
       "title": "Lever les freins qui ralentissent votre activité",
       "expert": "Dorothée Lalisse",
@@ -273,6 +286,7 @@ window.NORIA_DATA = {
       "taxNote": "Tarifs TTC."
     },
     {
+      "type": "formation",
       "id": "organiser-son-temps-ses-priorites-et-son-energie",
       "title": "Organiser son temps, ses priorités et son énergie",
       "expert": "Dorothée Lalisse",
@@ -301,6 +315,7 @@ window.NORIA_DATA = {
       "taxNote": "Tarifs TTC."
     },
     {
+      "type": "formation",
       "id": "developper-son-activite-commerciale",
       "title": "Développer son activité commerciale",
       "expert": "Dorothée Lalisse",
@@ -329,6 +344,7 @@ window.NORIA_DATA = {
       "taxNote": "Tarifs TTC."
     },
     {
+      "type": "formation",
       "id": "developper-son-activite-commerciale-partie-2-les-reseaux",
       "title": "Développer son activité commerciale – Partie 2 : les réseaux",
       "expert": "Dorothée Lalisse",
@@ -357,6 +373,7 @@ window.NORIA_DATA = {
       "taxNote": "Tarifs TTC."
     },
     {
+      "type": "formation",
       "id": "developper-son-activite-commerciale-partie-3-la-visibilite-locale",
       "title": "Développer son activité commerciale – Partie 3 : la visibilité locale",
       "expert": "Dorothée Lalisse",
@@ -385,6 +402,7 @@ window.NORIA_DATA = {
       "taxNote": "Tarifs TTC."
     },
     {
+      "type": "formation",
       "id": "creer-son-identite-et-gagner-en-visibilite-avec-lia",
       "title": "Créer son identité et gagner en visibilité avec l’IA",
       "expert": "Dorothée Lalisse",
@@ -413,6 +431,7 @@ window.NORIA_DATA = {
       "taxNote": "Tarifs TTC."
     },
     {
+      "type": "formation",
       "id": "diriger-avec-assurance-ses-prestataires-freelances-et-salaries",
       "title": "Diriger avec assurance ses prestataires, freelances et salariés",
       "expert": "Dorothée Lalisse",
@@ -441,6 +460,7 @@ window.NORIA_DATA = {
       "taxNote": "Tarifs TTC."
     },
     {
+      "type": "formation",
       "id": "developper-durablement-un-metier-de-laccompagnement",
       "title": "Développer durablement un métier de l’accompagnement",
       "expert": "Dorothée Lalisse",
@@ -469,6 +489,7 @@ window.NORIA_DATA = {
       "taxNote": "Tarifs TTC."
     },
     {
+      "type": "formation",
       "id": "formation-complete-du-dirigeant",
       "title": "Formation complète du dirigeant",
       "expert": "Dorothée Lalisse",
@@ -495,6 +516,103 @@ window.NORIA_DATA = {
       "quoteUrl": "contact.html?objet=formations",
       "taxLabel": "TTC",
       "taxNote": "Tarifs TTC."
+    },
+    {
+      "id": "atelier-cooperation",
+      "type": "atelier",
+      "title": "Atelier de coopération",
+      "description": "Un format collectif à construire autour des situations, des interactions et des pratiques de l’équipe.",
+      "categories": [
+        "management"
+      ],
+      "tarif": null,
+      "pdf": null,
+      "quoteUrl": "contact.html?objet=ateliers",
+      "taxNote": ""
+    },
+    {
+      "id": "atelier-feedback",
+      "type": "atelier",
+      "title": "Atelier feedback",
+      "description": "Un atelier expérientiel pour pratiquer des échanges utiles et ajuster les habitudes relationnelles.",
+      "categories": [
+        "communication"
+      ],
+      "tarif": null,
+      "pdf": null,
+      "quoteUrl": "contact.html?objet=ateliers",
+      "taxNote": ""
+    },
+    {
+      "id": "coaching-individuel",
+      "type": "coaching",
+      "title": "Coaching & prise de recul",
+      "description": "Un espace d’accompagnement individualisé pour explorer une situation, élargir le regard et construire ses prochains pas.",
+      "categories": [
+        "efficacite"
+      ],
+      "tarif": null,
+      "pdf": null,
+      "quoteUrl": "contact.html?objet=coaching",
+      "taxNote": ""
+    },
+    {
+      "id": "coaching-equipe",
+      "type": "coaching",
+      "title": "Coaching d’équipe",
+      "description": "Un accompagnement à construire selon les besoins de coopération, de régulation ou d’évolution du fonctionnement d’une équipe.",
+      "categories": [
+        "management"
+      ],
+      "tarif": null,
+      "pdf": null,
+      "quoteUrl": "contact.html?objet=coaching",
+      "taxNote": ""
+    },
+    {
+      "id": "boire-a-la-source",
+      "type": "coaching",
+      "title": "Boire à la source",
+      "expert": "Denis Deblevid",
+      "hours": null,
+      "format": "Visio, en petit groupe de 10 personnes maximum",
+      "description": "Une journée pour vous poser les bonnes questions, et trouver vos propres réponses.",
+      "longDescription": "Une journée pour vous poser les bonnes questions, et trouver vos propres réponses. L’accompagnant pose des questions et guide la réflexion. Il ne décide pas à votre place : les réponses qui comptent sont les vôtres.",
+      "group": "10 personnes maximum",
+      "objectives": [],
+      "categories": [
+        "efficacite"
+      ],
+      "tarif": "350 €",
+      "taxNote": "TVA non applicable, art. 293 B du CGI.",
+      "pdf": "/journee-boire-a-la-source.pdf",
+      "quoteUrl": "contact.html?objet=coaching"
+    },
+    {
+      "id": "conseil-rh",
+      "type": "rh",
+      "title": "Conseil & développement RH",
+      "description": "Mobiliser des expertises pour structurer une réflexion, un plan d’action ou une transformation RH adaptée.",
+      "categories": [
+        "rh"
+      ],
+      "tarif": null,
+      "pdf": null,
+      "quoteUrl": "contact.html?objet=rh",
+      "taxNote": ""
+    },
+    {
+      "id": "recrutement-talents",
+      "type": "rh",
+      "title": "Recrutement & talents",
+      "description": "Étudier un besoin de recrutement ou de développement de compétences et mobiliser une expertise adaptée.",
+      "categories": [
+        "rh"
+      ],
+      "tarif": null,
+      "pdf": null,
+      "quoteUrl": "contact.html?objet=rh",
+      "taxNote": ""
     }
   ]
 };
