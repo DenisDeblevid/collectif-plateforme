@@ -8,8 +8,25 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="fetes.css">
 <link rel="stylesheet" href="noel.css">
+<script>document.documentElement.classList.add('fetes-avec-porte');</script>
 </head>
-<body class="fetes">
+<body class="fetes-corps">
+<section id="fetes-porte" aria-labelledby="porte-titre">
+  <p class="porte-marque" id="porte-titre"><b>NORIA HORIZON</b></p>
+  <p class="porte-kicker">PÉRIODE DES FÊTES</p>
+  <button type="button" id="fetes-ouvrir" class="porte-paquet" aria-label="Ouvrir votre cadeau : Continuum Pionnier">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <rect x="28" y="78" width="144" height="110" rx="6" fill="#B86F4C"/>
+      <rect x="20" y="52" width="160" height="34" rx="6" fill="#E3A47F"/>
+      <rect x="88" y="52" width="24" height="136" fill="#F6D7B0"/>
+      <path d="M100 52 C70 8 36 20 62 52 M100 52 C130 8 164 20 138 52" fill="none" stroke="#F6D7B0" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="100" cy="52" r="9" fill="#F6D7B0"/>
+    </svg>
+  </button>
+  <p class="porte-question">Êtes-vous prêt à découvrir votre cadeau&nbsp;?</p>
+  <p class="porte-invite">Cliquez sur le cadeau</p>
+</section>
+<div class="fetes fetes-contenu">
 <header class="fetes-top">
   <a class="fetes-brand" href="index.html?site=1" aria-label="NORIA HORIZON, accueil du site"><b>NORIA</b><span>H O R I Z O N</span></a>
 </header>
@@ -60,6 +77,7 @@
 <footer class="fetes-foot">
   <p><strong>NORIA HORIZON</strong> · Élever les potentiels.</p>
 </footer>
+</div>
 
 <audio id="fetes-audio" src="fetes-musique.mp3" loop preload="auto"></audio>
 <button type="button" id="fetes-son" class="fetes-son" aria-pressed="false">Activer le son</button>
@@ -67,48 +85,36 @@
 <script src="noel.js"></script>
 <script>
 (function(){
+  var racine = document.documentElement;
+  var porte = document.getElementById('fetes-porte');
+  var ouvrir = document.getElementById('fetes-ouvrir');
   var audio = document.getElementById('fetes-audio');
   var bouton = document.getElementById('fetes-son');
-  var coupeParVisiteur = false;   // la personne a coupé le son : on ne le relance pas toute seule
-  var joue = false;
 
-  function etat(){
+  function majBouton(){
     var actif = !audio.paused;
     bouton.textContent = actif ? 'Couper le son' : 'Activer le son';
     bouton.setAttribute('aria-pressed', String(actif));
   }
-  function lancer(){
-    if (coupeParVisiteur || !audio.paused) return;
+  function jouer(){
     var p = audio.play();
-    if (p && p.then) p.then(etat).catch(function(){ etat(); });
+    if (p && p.then) p.then(majBouton).catch(majBouton);
+    majBouton();
   }
-  // Premier contact : toucher, clic, touche, ou mouvement de souris. Le navigateur peut refuser le simple mouvement.
-  var gestes = ['pointermove','pointerdown','touchstart','touchend','click','keydown'];
-  function premierContact(e){
-    if (joue) return;
-    if (e && e.target && bouton.contains(e.target)) return;   // le bouton gère son propre clic
-    lancer();
-  }
-  gestes.forEach(function(g){ document.addEventListener(g, premierContact, { passive: true }); });
-  audio.addEventListener('playing', function(){
-    joue = true;
-    gestes.forEach(function(g){ document.removeEventListener(g, premierContact); });
-    etat();
+  // Le clic sur le paquet est le premier geste : le navigateur autorise alors le son.
+  ouvrir.addEventListener('click', function(){
+    racine.classList.remove('fetes-avec-porte');
+    racine.classList.add('fetes-ouvert');
+    porte.setAttribute('hidden', '');
+    jouer();
   });
-  audio.addEventListener('pause', etat);
-
   bouton.addEventListener('click', function(){
-    if (audio.paused) {
-      coupeParVisiteur = false;
-      audio.play().then(etat).catch(etat);
-    } else {
-      audio.pause();
-      coupeParVisiteur = true;
-      etat();
-    }
+    if (audio.paused) { jouer(); }
+    else { audio.pause(); majBouton(); }
   });
-  lancer();   // tentative dès l'arrivée : le navigateur la refusera si aucun geste n'a eu lieu
-  etat();
+  audio.addEventListener('play', majBouton);
+  audio.addEventListener('pause', majBouton);
+  majBouton();
 })();
 </script>
 </body>
