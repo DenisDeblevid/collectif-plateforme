@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuum Pionnier · Période des fêtes | NORIA HORIZON</title>
+<meta name="description" content="Pendant la période des fêtes, l’abonnement Continuum Pionnier à 39 € par mois pendant 6 mois au lieu de 59 €.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="fetes.css">
+<link rel="stylesheet" href="noel.css">
+</head>
+<body class="fetes">
+<header class="fetes-top">
+  <a class="fetes-brand" href="index.html?site=1" aria-label="NORIA HORIZON, accueil du site"><b>NORIA</b><span>H O R I Z O N</span></a>
+</header>
+
+<main class="fetes-main">
+  <section class="fetes-hero" aria-labelledby="fetes-titre">
+    <div class="fetes-decor" aria-hidden="true">
+      <svg class="fetes-sapin" viewBox="0 0 120 160"><path d="M60 6 L92 56 H76 L100 96 H84 L110 140 H10 L36 96 H20 L44 56 H28 Z"/><rect x="54" y="140" width="12" height="14"/><circle cx="60" cy="4" r="4"/></svg>
+      <svg class="fetes-couronne" viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="none" stroke-width="10" stroke-dasharray="3 9"/><circle cx="60" cy="16" r="5"/><circle cx="104" cy="60" r="5"/><circle cx="60" cy="104" r="5"/><circle cx="16" cy="60" r="5"/></svg>
+    </div>
+    <p class="fetes-kicker">PÉRIODE DES FÊTES</p>
+    <h1 id="fetes-titre">Continuum Pionnier : 120&nbsp;€ offerts sur les 6&nbsp;mois.</h1>
+    <p class="fetes-lead">Pendant toute la période des fêtes, l’abonnement Continuum Pionnier passe à <strong>39&nbsp;€ par mois pendant 6&nbsp;mois</strong> au lieu de 59&nbsp;€ par mois.</p>
+    <div class="fetes-actions">
+      <a class="fetes-btn" href="continuum-parcours/formule.html?offre=pionniers">Découvrir Continuum Pionnier</a>
+      <a class="fetes-btn fetes-btn-outline" href="index.html?site=1">Aller directement sur le site NORIA</a>
+    </div>
+    <p class="fetes-note">Offre de lancement Pionnier : les conditions détaillées figurent sur la page de l’offre.</p>
+  </section>
+
+  <section class="fetes-bloc" aria-label="Ce que comprend l’offre">
+    <div class="fetes-grille">
+      <div><b>39&nbsp;€</b><span>par mois, pendant 6 mois</span></div>
+      <div><b>59&nbsp;€</b><span>par mois, le tarif habituel après les 6 mois de lancement</span></div>
+      <div><b>120&nbsp;€</b><span>offerts sur les 6 mois</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="fetes-foot">
+  <p><strong>NORIA HORIZON</strong> · Élever les potentiels.</p>
+</footer>
+
+<audio id="fetes-audio" src="fetes-musique.mp3" loop preload="auto"></audio>
+<button type="button" id="fetes-son" class="fetes-son" aria-pressed="false">Activer le son</button>
+
+<script src="noel.js"></script>
+<script>
+(function(){
+  var audio = document.getElementById('fetes-audio');
+  var bouton = document.getElementById('fetes-son');
+  var coupeParVisiteur = false;   // le visiteur a coupé le son : on ne le relance pas tout seul
+  var joue = false;
+
+  function etat(){
+    var actif = !audio.paused;
+    bouton.textContent = actif ? 'Couper le son' : 'Activer le son';
+    bouton.setAttribute('aria-pressed', String(actif));
+  }
+  function lancer(){
+    if (coupeParVisiteur || !audio.paused) return;
+    var p = audio.play();
+    if (p && p.then) p.then(etat).catch(function(){ etat(); });
+  }
+  // Premier geste de la personne : mouvement, clic, toucher ou touche. Le navigateur peut refuser le mouvement seul.
+  var gestes = ['pointermove','pointerdown','touchstart','keydown'];
+  function premierGeste(e){
+    if (joue) return;
+    if (e && e.target && bouton.contains(e.target)) return;   // le bouton gère son propre clic
+    lancer();
+    if (!audio.paused) { joue = true; gestes.forEach(function(g){ document.removeEventListener(g, premierGeste); }); }
+  }
+  gestes.forEach(function(g){ document.addEventListener(g, premierGeste, { passive: true }); });
+
+  bouton.addEventListener('click', function(){
+    if (audio.paused) {
+      coupeParVisiteur = false;
+      audio.play().then(function(){ joue = true; etat(); }).catch(etat);
+    } else {
+      audio.pause();
+      coupeParVisiteur = true;
+      etat();
+    }
+  });
+  audio.addEventListener('pause', etat);
+  audio.addEventListener('play', etat);
+  etat();
+})();
+</script>
+</body>
+</html>

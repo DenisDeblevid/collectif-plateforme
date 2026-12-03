@@ -1,0 +1,44 @@
+/* Page promotion de la période des fêtes : charte NORIA, sobre. Ce fichier ne sert qu'à fetes.html. */
+.fetes { margin: 0; background: #0B3544; color: #F4EFE6; font-family: 'DM Sans', system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+.fetes-top { padding: 22px 28px; }
+.fetes-brand { color: #F4EFE6; text-decoration: none; display: inline-flex; flex-direction: column; line-height: 1; }
+.fetes-brand b { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 1.6rem; letter-spacing: .18em; }
+.fetes-brand span { font-size: .6rem; letter-spacing: .5em; opacity: .75; margin-top: 4px; }
+
+.fetes-main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.fetes-hero { position: relative; max-width: 860px; margin: 0 auto; padding: 40px 24px 56px; text-align: center; }
+.fetes-kicker { margin: 0 0 14px; font-size: .8rem; letter-spacing: .32em; color: #E3A47F; }
+.fetes-hero h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.1; margin: 0 0 22px; }
+.fetes-lead { font-size: clamp(1.05rem, 2.4vw, 1.25rem); line-height: 1.6; margin: 0 auto 30px; max-width: 640px; color: #E8DCC9; }
+.fetes-lead strong { color: #E8A87F; font-weight: 700; }
+.fetes-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+.fetes-btn { display: inline-block; padding: 14px 24px; border-radius: 999px; background: #B86F4C; color: #fff; text-decoration: none; font-weight: 700; white-space: nowrap; }
+.fetes-btn:hover, .fetes-btn:focus-visible { background: #E3A47F; color: #0B3544; }
+.fetes-btn-outline { background: transparent; border: 1px solid #E8DCC9; }
+.fetes-btn-outline:hover, .fetes-btn-outline:focus-visible { background: #F4EFE6; color: #0B3544; }
+.fetes-note { font-size: .88rem; color: #C9BBA5; margin: 0; }
+
+.fetes-decor { position: absolute; inset: 0; pointer-events: none; }
+.fetes-sapin { position: absolute; left: -150px; top: 20px; width: 90px; fill: #E3A47F; opacity: .85; }
+.fetes-couronne { position: absolute; right: -150px; top: 20px; width: 96px; stroke: #E8A87F; fill: #E8A87F; opacity: .8; }
+.fetes-couronne circle[stroke-dasharray] { animation: fetes-tourne 24s linear infinite; transform-origin: 60px 60px; }
+@keyframes fetes-tourne { to { transform: rotate(360deg); } }
+
+.fetes-bloc { padding: 10px 24px 40px; }
+.fetes-grille { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.fetes-grille > div { background: rgba(244,239,230,.07); border: 1px solid rgba(232,220,201,.25); border-radius: 14px; padding: 22px; text-align: center; display: flex; flex-direction: column; gap: 8px; }
+.fetes-grille b { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2.2rem; font-weight: 500; color: #E8A87F; }
+.fetes-grille span { font-size: .95rem; color: #E8DCC9; }
+
+.fetes-foot { text-align: center; padding: 22px; font-size: .85rem; color: #C9BBA5; border-top: 1px solid rgba(232,220,201,.2); }
+
+.fetes-son { position: fixed; right: 16px; bottom: 16px; z-index: 300; padding: 10px 16px; border-radius: 999px; border: 1px solid #E8DCC9; background: #0B3544; color: #F4EFE6; font: inherit; font-size: .9rem; cursor: pointer; white-space: nowrap; }
+.fetes-son:hover, .fetes-son:focus-visible { background: #234B5E; }
+
+@media (max-width: 600px) {
+  .fetes-sapin { width: 56px; left: 4px; top: 0; }
+  .fetes-couronne { width: 60px; right: 4px; top: 0; }
+  .fetes-hero { padding-top: 70px; }
+  .fetes-btn { white-space: normal; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .fetes-couronne circle[stroke-dasharray] { animation: none; } }

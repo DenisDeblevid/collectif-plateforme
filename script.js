@@ -632,17 +632,41 @@ function offreDepuisAncre(){
   }
 }
 // ─── « Agir avec NORIA » : pages ouvertes en grand, fermeture en pivotant ───
+// « Agir avec NORIA » : fermer une page ramène à la page précédente de la fenêtre,
+// une fermeture de plus ferme la fenêtre. Pile des pages visitées dans la fenêtre.
+var agirStack = [];
+function agirPathOf(u){ try{ return new URL(u, location.href).pathname; }catch(e){ return u; } }
+function agirCurrentPath(fr){ try{ return fr.contentWindow.location.pathname; }catch(e){ return null; } }
 function openAgir(url){
   var ov = document.getElementById('agirOverlay'), fr = document.getElementById('agirFrame');
   if(!ov || !fr) { location.href = url; return; }
+  agirStack = [agirPathOf(url)];
   fr.setAttribute('src', url);
   ov.classList.add('open'); document.body.style.overflow = 'hidden';
 }
 function closeAgir(){
-  var ov = document.getElementById('agirOverlay');
+  var ov = document.getElementById('agirOverlay'), fr = document.getElementById('agirFrame');
   if(!ov || !ov.classList.contains('open')) return;
+  // Fiche ouverte dans une liste : fermer ramène à la liste d'origine.
+  try{
+    var w = fr && fr.contentWindow;
+    if(w && w.location.hash.indexOf('#formation/') === 0){ w.location.hash = 'catalogue'; return; }
+  }catch(e){}
+  if(fr && agirStack.length > 1){
+    agirStack.pop();
+    fr.setAttribute('src', agirStack[agirStack.length - 1]);
+    return;
+  }
   ov.classList.remove('open'); document.body.style.overflow = '';
 }
+window.addEventListener('load', function(){
+  var fr = document.getElementById('agirFrame');
+  if(!fr) return;
+  fr.addEventListener('load', function(){
+    var p = agirCurrentPath(fr);
+    if(p && agirStack.length && p !== agirStack[agirStack.length - 1]) agirStack.push(p);
+  });
+});
 document.addEventListener('click', function(e){
   var a = e.target.closest && e.target.closest('#agir-avec-noria a[href^="/agir-avec-noria/"]');
   if(!a) return;
