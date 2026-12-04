@@ -227,3 +227,23 @@
     io.observe(cartes);
   });
 })();
+
+/* Retour en haut : apparaît après un léger défilement */
+(function(){
+  var b = document.getElementById('retourHaut');
+  if(!b) return;
+  // Le bouton se place juste au-dessus du bandeau des cookies, quelle que soit sa hauteur (plus haut sur téléphone)
+  function placer(){
+    var c = document.getElementById('cookieBanner');
+    var h = (c && c.offsetHeight && getComputedStyle(c).display !== 'none') ? c.offsetHeight : 0;
+    b.style.bottom = (h + 16) + 'px';
+  }
+  function majRetour(){ placer(); b.classList.toggle('visible', window.scrollY > 600); }
+  window.addEventListener('resize', placer);
+  window.addEventListener('scroll', majRetour, { passive:true });
+  b.addEventListener('click', function(){
+    var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top:0, behavior: reduit ? 'auto' : 'smooth' });
+  });
+  majRetour();
+})();

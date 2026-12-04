@@ -301,3 +301,24 @@
 #accueil .nh-help-q { position:relative; z-index:201; animation:helpPulse 2.2s ease-in-out infinite; box-shadow:0 0 0 0 rgba(232,168,127,0); }
 @keyframes helpPulse { 0%,100% { transform:scale(1); box-shadow:0 0 0 0 rgba(232,168,127,0); } 50% { transform:scale(1.18); box-shadow:0 0 0 9px rgba(232,168,127,.25), 0 0 22px rgba(232,168,127,.6); } }
 @media (prefers-reduced-motion:reduce){ #accueil .nh-help-q { animation:none; } }
+
+/* ===== Ajustements (4 déc.) ===== */
+/* A. Savoir-faire : « Découvrir les savoir-faire » en bronze avec reflet (plus de contour) — géré par la classe np-link seule (index.html) */
+/* B. Agir avec NORIA : les quatre mots ne ressemblent plus à des boutons (plus de cadre ni de fond), ils s'allument en bronze et grossissent */
+.noria-p4 .np-defile span { border:0; border-radius:0; background:none; padding:0 4px; font-size:1.25rem; }
+@keyframes dfGlow { 0%,22%,100% { color:#fff; scale:1; text-shadow:none; } 9% { color:#F4B98F; scale:1.12; text-shadow:0 0 14px rgba(244,185,143,.85); } }
+/* C. Premier pas : le bouton « Réserver mon échange gratuit » a la même taille que « Découvrir la Cartographie NORIA » */
+.pp-btn.p1, .pp-btn.p2 { min-width:0; padding:14px 22px; font-size:.92rem; line-height:1.2; }
+/* D. Experts : tous les boutons de localité sur une même ligne */
+.team-role { min-height:56px; }
+.team-location.locatable { white-space:nowrap; }
+.team-location.locatable.loc-long { font-size:.6rem; }
+/* E. Retour en haut : un bouton fixe, en bas à droite, qui apparaît après un léger défilement */
+.retour-haut { position:fixed; right:20px; bottom:96px; z-index:1000; width:46px; height:46px; border-radius:50%; border:0; background:#B86F4C; color:#fff; font-size:1.2rem; line-height:1; cursor:pointer; box-shadow:0 8px 20px rgba(0,0,0,.28); opacity:0; pointer-events:none; transform:translateY(12px); transition:opacity .35s ease, transform .35s ease, background .2s; }
+.retour-haut.visible { opacity:1; pointer-events:auto; transform:none; }
+.retour-haut:hover, .retour-haut:focus-visible { background:#E3A47F; color:#0B3544; outline:none; }
+@media (prefers-reduced-motion:reduce){ .retour-haut { transition:none; } }
+/* Mêmes dimensions pour les boutons de localité et pour les deux boutons « Premier pas » */
+.team-location.locatable { height:28px; box-sizing:border-box; margin-top:0; }
+.pp-btn.p1, .pp-btn.p2 { display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; height:48px; min-width:300px; border:1px solid transparent; }
+.pp-btn.p2 { border-color:rgba(232,220,201,.6); }
