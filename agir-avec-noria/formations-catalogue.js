@@ -93,7 +93,7 @@
     const prices = isFormation
       ? `<div class="cat-prices">
           <div><span>Collectif</span><b>${euro(c.collective)} ${esc(c.taxLabel || '')}</b><small>Par participant</small></div>
-          <div><span>Individuel</span><b>${euro(c.individual)} ${esc(c.taxLabel || '')}</b><small>Programme complet</small></div>
+          ${c.individual != null ? `<div><span>Individuel</span><b>${euro(c.individual)} ${esc(c.taxLabel || '')}</b><small>Programme complet</small></div>` : `<div><span>Individuel</span><b>Non proposé</b><small>Aucune session individuelle proposée</small></div>`}
           <div><span>Intra-entreprise</span><b>${esc(c.intra || 'Sur devis')}</b><small>Session dédiée à votre équipe</small></div>
         </div>`
       : `<div class="cat-prices"><div><span>Tarif</span><b>${c.tarif ? esc(c.tarif) : 'Sur devis'}</b><small>${c.tarif ? 'Prix public' : 'Échangeons sur votre besoin'}</small></div></div>`;

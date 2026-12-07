@@ -518,6 +518,64 @@ window.NORIA_DATA = {
       "taxNote": "Tarifs TTC."
     },
     {
+      "type": "formation",
+      "id": "communication-orale-professionnelle",
+      "title": "Communication orale professionnelle",
+      "expert": "Caroline Seure",
+      "hours": 14,
+      "format": "Distanciel privilégié, présentiel possible",
+      "collective": 900,
+      "individual": null,
+      "intra": "Sur devis",
+      "categories": [
+        "communication"
+      ],
+      "description": "Développer une communication claire, impactante et convaincante.",
+      "tagline": "Structurer son message, gagner en aisance.",
+      "longDescription": "Structurer son message, gagner en aisance et renforcer son impact dans toutes les situations professionnelles. Une démarche progressive, concrète et opérationnelle pour transmettre un message avec clarté, convaincre avec justesse et créer un climat de confiance.",
+      "group": "4 à 8 participants",
+      "objectives": [
+        "Identifier les composantes d’une communication orale professionnelle efficace.",
+        "Structurer une intervention orale en fonction d’un objectif professionnel.",
+        "Présenter un message clair, concis et impactant devant un groupe.",
+        "Adapter sa communication selon les interlocuteurs et les situations.",
+        "Argumenter efficacement et traiter les objections avec méthode.",
+        "Conduire une prise de parole professionnelle complète en autonomie."
+      ],
+      "pdf": "/formation-communication-orale-professionnelle.pdf",
+      "quoteUrl": "contact.html?objet=formations",
+      "taxNote": ""
+    },
+    {
+      "type": "formation",
+      "id": "hypersensibilite-en-entreprise",
+      "title": "L’hypersensibilité en entreprise",
+      "expert": "Caroline Seure",
+      "hours": 14,
+      "format": "Distanciel privilégié, présentiel possible",
+      "collective": 900,
+      "individual": null,
+      "intra": "Sur devis",
+      "categories": [
+        "efficacite"
+      ],
+      "description": "Transformer une sensibilité forte en véritable levier de performance collective.",
+      "tagline": "Identifier, valoriser et agir.",
+      "longDescription": "Dépasser les idées reçues sur l’hypersensibilité afin de développer des pratiques favorisant la coopération, l’engagement et la qualité de vie au travail. Comprendre ses caractéristiques et adapter les pratiques professionnelles.",
+      "group": "4 à 8 participants",
+      "objectives": [
+        "Identifier les principales caractéristiques de l’hypersensibilité ainsi que les idées reçues qui y sont associées.",
+        "Expliquer les impacts de l’hypersensibilité sur les relations professionnelles, la communication et la performance collective.",
+        "Analyser une situation professionnelle afin d’identifier les facteurs de risque, les besoins spécifiques et les leviers d’adaptation.",
+        "Mettre en œuvre des pratiques de communication et de collaboration adaptées.",
+        "Évaluer différentes stratégies favorisant l’inclusion des personnes hypersensibles.",
+        "Concevoir un plan d’action concret directement applicable dans son environnement professionnel."
+      ],
+      "pdf": "/formation-hypersensibilite-en-entreprise.pdf",
+      "quoteUrl": "contact.html?objet=formations",
+      "taxNote": ""
+    },
+    {
       "id": "atelier-cooperation",
       "type": "atelier",
       "title": "Atelier de coopération",
@@ -586,6 +644,25 @@ window.NORIA_DATA = {
       "tarif": "350 €",
       "taxNote": "TVA non applicable, art. 293 B du CGI.",
       "pdf": "/journee-boire-a-la-source.pdf",
+      "quoteUrl": "contact.html?objet=coaching"
+    },
+    {
+      "id": "reussir-sa-reconversion-professionnelle",
+      "type": "coaching",
+      "title": "Réussir sa reconversion professionnelle",
+      "expert": "Émilie Abraham (Nobel RH)",
+      "hours": null,
+      "format": "10 séances individuelles de 1 h 30 à 2 h, 15 à 20 h au total",
+      "description": "Un parcours individuel pour structurer une transition professionnelle, en associant réflexion, exploration et mise en œuvre concrète.",
+      "longDescription": "Clarifier ses ambitions, construire son projet, passer à l’action. Le parcours s’articule en cinq étapes : clarifier, explorer, construire, mettre en œuvre et ajuster.",
+      "group": "Individuel",
+      "objectives": [],
+      "categories": [
+        "efficacite"
+      ],
+      "tarif": "1 200 €",
+      "taxNote": "Forfait TTC. TVA non applicable selon Nobel RH.",
+      "pdf": "/coaching-reussir-sa-reconversion-professionnelle.pdf",
       "quoteUrl": "contact.html?objet=coaching"
     },
     {
