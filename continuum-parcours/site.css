@@ -41,3 +41,6 @@ html.in-overlay .site-header{top:0}
 @media(max-width:1050px){.price-grid.three{grid-template-columns:1fr 1fr}}
 @media(max-width:850px){.price-grid.three{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.price-card.pilot{animation:none}}
+
+/* Page de formule : le encart de paiement reste aligné avec le détail, sans glisser au défilement */
+.formule-panel{position:static}
