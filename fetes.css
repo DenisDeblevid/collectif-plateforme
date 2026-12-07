@@ -111,3 +111,33 @@ html.fetes-ouvert #fetes-son { display: block; }
 .porte-question { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.4rem, 4.2vh, 2.2rem); }
 @keyframes porteRebond { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
 @media (prefers-reduced-motion: reduce) { .porte-paquet, .porte-invite, .porte-paquet:hover { animation: none; } }
+
+/* Bouton unique « Joyeux Noël » (une seule action : formulaire d'achat Pionnier 39 €) */
+.fetes-btn-noel { padding: 20px 56px; min-width: 300px; font-size: 1.4rem; letter-spacing: .02em; }
+.fetes-invite-achat { margin: 0; width: 100%; text-align: center; color: #F4EFE6; font-size: 1rem; }
+.fetes-invite-achat strong { color: #E3A47F; font-size: 1.15rem; }
+.fetes-invite-achat s { opacity: .75; }
+@media (max-width: 600px) { .fetes-btn-noel { padding: 16px 24px; min-width: 0; font-size: 1.2rem; } }
+
+/* Éclat de Noël : boutons qui brillent, prix qui étincellent */
+@keyframes fetesPulsation { 0%,100% { box-shadow: 0 6px 18px rgba(0,0,0,.25), 0 0 0 0 rgba(246,215,176,.0); transform: scale(1); } 50% { box-shadow: 0 8px 26px rgba(0,0,0,.3), 0 0 26px 4px rgba(246,215,176,.55); transform: scale(1.04); } }
+@keyframes fetesEtincelle { 0%,100% { opacity: .4; transform: scale(.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.3) rotate(45deg); } }
+@keyframes fetesFlash { 0%,100% { text-shadow: 0 0 6px rgba(246,215,176,.5); color: #F6D7B0; } 50% { text-shadow: 0 0 22px rgba(255,236,200,1), 0 0 40px rgba(232,168,127,.8); color: #FFF4DE; } }
+.fetes-btn-noel { animation: fetesPulsation 2.2s ease-in-out infinite; font-weight: 800; }
+.fetes-btn-noel::after { width: 35%; background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.85) 50%, rgba(255,255,255,0) 100%); animation-duration: 2.4s; }
+.fetes-btn-noel::before { content: '✦'; position: absolute; top: 6px; right: 18px; color: #FFF4DE; font-size: .9em; animation: fetesEtincelle 1.6s ease-in-out infinite; pointer-events: none; }
+.fetes-btn-noel::after { z-index: 1; }
+.fetes-nouveau .fetes-etoile-a, .fetes-cadeau .fetes-etoile-b, .fetes-invite-achat strong { animation: fetesFlash 2.2s ease-in-out infinite; }
+.fetes-etoile::before { font-size: .5em; color: #FFF4DE; animation-duration: 1.6s; }
+.fetes-etoile::after { content: '✦'; position: absolute; bottom: -.2em; left: -.45em; font-size: .3em; color: #FFF4DE; animation: fetesEtincelle 2s ease-in-out infinite; animation-delay: .8s; }
+@media (prefers-reduced-motion: reduce) {
+  .fetes-btn-noel, .fetes-btn-noel::before, .fetes-etoile::after, .fetes-nouveau .fetes-etoile-a, .fetes-cadeau .fetes-etoile-b, .fetes-invite-achat strong { animation: none !important; }
+}
+
+/* Compte à rebours et places restantes */
+.fetes-urgence { margin: 2px 0 6px; }
+.fetes-decompte { margin: 0; color: #F4EFE6; font-size: .95rem; }
+.fetes-chiffres { display: inline-block; color: #FFF4DE; font-weight: 800; font-size: 1.1rem; letter-spacing: .03em; animation: fetesFlash 2s ease-in-out infinite; }
+.fetes-places { margin: 4px 0 0; color: #F4EFE6; font-size: .95rem; }
+.fetes-places b { color: #E3A47F; font-size: 1.15rem; animation: fetesFlash 2.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .fetes-chiffres, .fetes-places b { animation: none !important; } }

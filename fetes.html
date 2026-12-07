@@ -41,14 +41,17 @@
     <h1 id="fetes-titre">Continuum Pionnier : 120&nbsp;€ offerts sur les 6&nbsp;mois.</h1>
     <p class="fetes-lead">Pendant toute la période des fêtes, l’abonnement Continuum Pionnier passe à <strong>39&nbsp;€ par mois pendant 6&nbsp;mois</strong>.</p>
     <div class="fetes-actions">
-      <a class="fetes-btn" href="continuum-parcours/formule.html?offre=pionniers">Profitez de ce cadeau de Noël : découvrir Continuum Pionnier</a>
-      <a class="fetes-btn fetes-btn-outline" href="index.html?site=1">Aller directement sur le site NORIA</a>
+      <p class="fetes-invite-achat">Profitez de votre cadeau : <strong>39&nbsp;€</strong> au lieu de <s>59&nbsp;€</s> par mois</p>
+      <a class="fetes-btn fetes-btn-noel" href="continuum-parcours/formule.html?offre=pionniers">Joyeux Noël</a>
     </div>
   </section>
 
   <section class="fetes-offre" aria-label="L’offre de lancement">
     <article class="fetes-carte fetes-prix">
-      <p class="fetes-petit">Pour les 30 premières personnes</p>
+      <div class="fetes-urgence" aria-live="polite">
+        <p class="fetes-decompte" id="fetes-decompte">Offre limitée aux premières personnes</p>
+        <p class="fetes-places" id="fetes-places"></p>
+      </div>
       <p class="fetes-ancien"><s>59&nbsp;€</s></p>
       <p class="fetes-nouveau"><span class="fetes-etoile fetes-etoile-a">39&nbsp;€</span> <span class="fetes-par">par mois pendant 6&nbsp;mois</span></p>
       <p class="fetes-suite">À partir du 7<sup>e</sup> mois, tarif normal de 59&nbsp;€ par mois si vous ne vous désabonnez pas.</p>
@@ -83,6 +86,36 @@
 <button type="button" id="fetes-son" class="fetes-son" aria-pressed="false">Activer le son</button>
 
 <script src="noel.js"></script>
+<script src="fetes-config.js"></script>
+<script>
+(function(){
+  var cfg = window.NORIA_FETES || {};
+  var elDecompte = document.getElementById('fetes-decompte');
+  var elPlaces = document.getElementById('fetes-places');
+  var fin = cfg.fin ? new Date(cfg.fin) : null;
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function majDecompte(){
+    if (!fin || isNaN(fin.getTime())) return;
+    var reste = fin.getTime() - Date.now();
+    if (reste <= 0) { elDecompte.textContent = 'Cette offre est terminée'; return; }
+    var j = Math.floor(reste / 86400000);
+    var h = Math.floor(reste / 3600000) % 24;
+    var m = Math.floor(reste / 60000) % 60;
+    var s = Math.floor(reste / 1000) % 60;
+    elDecompte.innerHTML = 'Fin de l’offre dans <span class="fetes-chiffres">' + j + ' j · ' + pad(h) + ' h · ' + pad(m) + ' min · ' + pad(s) + ' s</span>';
+  }
+  function majPlaces(){
+    var n = cfg.placesRestantes;
+    if (typeof n !== 'number') return;
+    if (n <= 0) elPlaces.innerHTML = '<b>Toutes les places sont prises</b>';
+    else if (n === 1) elPlaces.innerHTML = 'Plus qu’<b>une</b> place';
+    else elPlaces.innerHTML = 'Plus que <b>' + n + '</b> places';
+  }
+  majPlaces();
+  majDecompte();
+  if (fin) setInterval(majDecompte, 1000);
+})();
+</script>
 <script>
 (function(){
   var racine = document.documentElement;
