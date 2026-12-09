@@ -884,44 +884,7 @@ var STRIPE_LIENS = {
 /* ═══ OFFRES DES EXPERTS — bandeau défilant en fondu au noir ═══ */
 // Carrousel : seulement les experts qui ont une offre complète (24 nov. 2026).
 // En réserve, à rajouter quand leur offre sera prête : 'emilie','melanie','laurence','gilles','caroline','josselin','floriang','melaniea','geoffrey'
-// ─── Florian Gros (LibertAds) : trois savoir-faire, trois cartes ───
-experts.floriang1 = Object.assign({}, experts.floriang, { offre: {
-  titre: "Pilotage publicitaire",
-  accroche: "Gestion et optimisation de vos campagnes Meta Ads, pour les entreprises qui ont déjà une page efficace et une équipe qui rappelle les contacts.",
-  vivre: "Audit initial, stratégie Facebook et Instagram, création des textes et visuels, formulaires de qualification, suivi des demandes et mesure du coût par contact.",
-  pourQui: "Entreprises disposant déjà d'un site ou d'une page de demande de devis efficace, et d'une équipe capable de rappeler les contacts.",
-  objectif: "Identifier les campagnes les plus pertinentes, suivre les demandes qualifiées et ajuster les investissements à partir des données disponibles.",
-  format: "Engagement initial de 3 mois, puis fonctionnement au mois. Reporting mensuel et point visio de 30 minutes.",
-  repartir: "Budget média conseillé : 600 à 1 500 € par mois pour une TPE locale, payé directement à Meta.",
-  prix: "800 à 1 400 € HT / mois",
-  prixNote: "HT · selon budget géré et nombre de campagnes",
-  pdf: "florian-gros-pilotage-publicitaire.pdf"
-} });
-experts.floriang2 = Object.assign({}, experts.floriang, { offre: {
-  titre: "Système d'acquisition",
-  accroche: "Construction de la page, du suivi et des relances, puis pilotage mensuel de tout le dispositif d'acquisition.",
-  vivre: "Immersion, messages et angles publicitaires, page mobile de devis ou de rendez-vous, CRM, relances automatiques par e-mail et SMS, puis gestion et optimisation des campagnes.",
-  pourQui: "Entreprises qui ne disposent pas encore de page de conversion, de suivi des demandes ou de processus de relance structuré.",
-  objectif: "Construire un système d'acquisition pilotable, avec un coût par demande, des rendez-vous et des signatures suivis.",
-  format: "Construction en 4 semaines. Engagement initial de 3 mois. Reporting mensuel et visio de 45 minutes.",
-  repartir: "Un tableau de bord, des recommandations à l'équipe sur le délai de rappel et le script d'appel.",
-  prix: "Dès 3 500 € HT",
-  prixNote: "construction, paiement unique possible en deux fois · puis 800 € HT / mois",
-  pdf: "florian-gros-systeme-acquisition.pdf"
-} });
-experts.floriang3 = Object.assign({}, experts.floriang, { offre: {
-  titre: "Acquisition événementielle",
-  accroche: "Un atelier présentiel à vocation commerciale, promu localement via Meta Ads, pour rencontrer vos prospects.",
-  vivre: "Concept, trame de présentation, page d'inscription, campagnes Meta Ads autour du lieu, rappels par e-mail et SMS, prise de rendez-vous et relance des absents.",
-  pourQui: "Entreprises qui souhaitent présenter leur expertise lors d'un événement commercial local.",
-  objectif: "Créer une rencontre directe avec vos prospects et proposer des rendez-vous aux participants intéressés.",
-  format: "Atelier de 1 h 30 (petit-déjeuner, soirée…). Délai annoncé : 3 semaines. Il ne s'agit pas d'un programme de formation NORIA.",
-  repartir: "Un débrief chiffré : inscrits, présents, rendez-vous et signatures. Frais annexes à la charge du client : salle, collation, budget publicitaire.",
-  prix: "Dès 3 500 € HT",
-  prixNote: "mise en place · puis 590 € HT par édition",
-  pdf: "florian-gros-acquisition-evenementielle.pdf"
-} });
-var OFFRES_ORDRE = ['florian','denis','remi','vivitra','floriang1','floriang2','floriang3'];
+var OFFRES_ORDRE = ['florian','denis','remi','vivitra'];
 var OFFRE_DUREE = 40000;
 var offreIndex = 0, offreTimer = null, offreHover = false;
 var offreReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
