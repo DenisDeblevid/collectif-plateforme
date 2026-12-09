@@ -595,7 +595,7 @@ window.NORIA_DATA = {
       ],
       "tarif": "350 € TTC à partir de",
       "taxNote": "Tarifs TTC par groupe : séance découverte 350 € ; demi-journée 800 € ; journée 1 200 € ; cycle de 5 rencontres 3 200 € ou 5 000 € selon le format. Frais de déplacement en supplément en présentiel.",
-      "pdf": "/codeveloppement-professionnel-en-entreprise.pdf",
+      "pdf": "codeveloppement-professionnel-en-entreprise.pdf",
       "quoteUrl": "contact.html?objet=codeveloppement"
     },
     {
