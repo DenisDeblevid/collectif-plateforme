@@ -589,6 +589,20 @@ window.NORIA_DATA = {
       "taxNote": ""
     },
     {
+      "id": "codeveloppement-professionnel",
+      "type": "atelier",
+      "title": "Codéveloppement professionnel en entreprise",
+      "expert": "Geoffrey Batut (GB Formations)",
+      "description": "Un accompagnement collectif en groupe de 5 à 8 pairs pour transformer des situations de terrain en pistes d’action, par l’apprentissage entre pairs.",
+      "categories": [
+        "management"
+      ],
+      "tarif": "350 € TTC à partir de",
+      "taxNote": "Tarifs TTC par groupe. Présentiel ou distanciel, format hybride sur devis. Rencontres espacées de 3 à 5 semaines.",
+      "pdf": null,
+      "quoteUrl": "contact.html?objet=codeveloppement"
+    },
+    {
       "id": "atelier-feedback",
       "type": "atelier",
       "title": "Atelier feedback",
