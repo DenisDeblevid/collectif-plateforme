@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Entretien terrain NORIA HORIZON</title>
+<style>
+:root{--nuit:#0B3544;--petrole:#234B5E;--cuivre:#B86F4C;--cuivre2:#A45B38;--bronze:#E3A47F;--sable:#F4EFE6;--sable2:#E8DCC9;--encre:#1C2E36;--gris:#5d6d73;--vert:#3B7A78;--rouge:#8E3B2E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--encre);background:var(--sable)}
+button,input,textarea,select{font:inherit}
+header{background:radial-gradient(circle at 85% -20%,#2f6178,var(--petrole) 40%,var(--nuit));color:#fff;padding:22px max(4vw,16px)}
+.hin{max-width:1240px;margin:0 auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.marque{display:flex;align-items:center;gap:10px;background:var(--sable);padding:8px 14px;border-radius:12px;color:var(--nuit)}
+.marque b{font-family:Georgia,serif;font-weight:400;letter-spacing:.14em;font-size:1.1rem;display:block;line-height:1}
+.marque small{display:block;color:var(--cuivre);letter-spacing:.32em;font-size:.6rem;margin-top:3px}
+.htxt{flex:1;min-width:220px}
+.eyebrow{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze);font-weight:700}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.4rem,3vw,2rem);margin:2px 0 0;line-height:1.15}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:var(--cuivre);color:#fff;font-weight:700;padding:11px 20px;cursor:pointer;min-height:44px;font-size:.92rem;text-decoration:none}
+.btn:hover{background:var(--cuivre2)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn-o{background:#fff;color:var(--petrole);border:1px solid var(--petrole)}
+.btn-o:hover{background:var(--sable)}
+.btn-n{background:none;border:1px solid rgba(255,255,255,.5);color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 60px;display:grid;grid-template-columns:200px minmax(0,1fr) 300px;gap:24px;align-items:start}
+.etapes{position:sticky;top:16px;display:flex;flex-direction:column;gap:4px}
+.etape{text-align:left;background:none;border:0;border-radius:12px;padding:9px 12px;cursor:pointer;display:flex;gap:10px;align-items:center;font-size:.9rem;min-height:44px;color:var(--encre)}
+.etape .pt{width:26px;height:26px;border-radius:50%;border:2px solid var(--sable2);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--petrole);flex-shrink:0;background:#fff}
+.etape.ok .pt{background:var(--petrole);border-color:var(--petrole);color:#fff}
+.etape[aria-current=step]{background:#fff;box-shadow:0 1px 0 var(--sable2)}
+.etape[aria-current=step] .pt{border-color:var(--cuivre);color:var(--cuivre)}
+.carnet{background:#fff;border:1px solid var(--sable2);border-radius:22px;padding:clamp(18px,3vw,32px);min-height:460px}
+.sec-titre{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cuivre);font-weight:700;margin:0 0 4px}
+.sec-sous{font-family:Georgia,serif;font-size:1.5rem;color:var(--nuit);margin:0 0 16px;font-weight:400}
+.info{background:var(--sable);border-radius:14px;padding:12px 16px;margin:0 0 14px;font-size:.93rem}
+.info p{margin:0 0 8px}
+.info table{width:100%;border-collapse:collapse;font-size:.88rem;background:#fff;border-radius:10px;overflow:hidden}
+.info th,.info td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--sable2);vertical-align:top}
+.info th{background:var(--petrole);color:#fff;font-weight:600}
+.q{border-top:1px solid var(--sable2);padding:18px 0 8px}
+.qt{font-family:Georgia,serif;font-size:1.15rem;color:var(--nuit);margin:0 0 6px;line-height:1.4}
+.qc{font-size:.86rem;color:var(--gris);border-left:3px solid var(--sable2);padding-left:12px;margin:0 0 10px}
+.choix{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip{border:1px solid var(--sable2);background:#fff;border-radius:999px;padding:9px 16px;cursor:pointer;min-height:44px;color:var(--encre);font-size:.9rem;text-align:left}
+.chip[aria-pressed=true]{background:var(--cuivre);border-color:var(--cuivre);color:#fff;font-weight:700}
+input[type=text],input[type=date],textarea{width:100%;border:1px solid var(--sable2);border-radius:12px;padding:10px 12px;background:var(--sable);color:var(--encre);font-size:16px}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--bronze);outline-offset:1px;background:#fff}
+.nlab{display:block;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);font-weight:700;margin-top:8px}
+.nlab textarea{margin-top:4px;font-weight:400;text-transform:none;letter-spacing:0;min-height:56px}
+.chk{display:flex;gap:8px;align-items:center;cursor:pointer;min-height:44px}
+.chk input{width:20px;height:20px}
+.alerte{border-radius:14px;padding:12px 14px;margin:8px 0;font-size:.9rem}
+.alerte.rouge{background:#F6E7E3;border:1px solid #E3B9AE;color:var(--rouge)}
+.alerte.cuivre{background:#FBF1EA;border:1px solid #EBC9B3;color:#7a4327}
+.script{background:var(--sable);border-left:3px solid var(--cuivre);padding:10px 14px;border-radius:8px;font-style:italic;margin:8px 0}
+.prop{background:var(--nuit);color:#fff;border-radius:18px;padding:18px 20px;margin:6px 0 14px}
+.prop h3{font-family:Georgia,serif;font-weight:400;color:var(--bronze);margin:0 0 6px;font-size:1.15rem}
+.prop p{margin:0 0 8px;color:rgba(255,255,255,.92)}
+.prop .script{background:rgba(255,255,255,.08);border-left-color:var(--bronze);color:#fff}
+.prop .blanc{color:var(--bronze);font-weight:700}
+.obj{border:1px solid var(--sable2);border-radius:14px;margin-bottom:8px;background:var(--sable)}
+.obj summary{cursor:pointer;padding:12px 14px;font-weight:600;min-height:44px}
+.obj p{margin:0;padding:0 14px 12px;font-size:.92rem}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.fiche{position:sticky;top:16px;background:var(--petrole);color:#fff;border-radius:20px;padding:20px}
+.fiche h2{font-family:Georgia,serif;font-weight:400;font-size:1.2rem;margin:0 0 6px;color:var(--bronze)}
+.fiche dl{margin:0;font-size:.84rem}
+.fiche dt{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze);margin-top:9px;font-weight:700}
+.fiche dd{margin:2px 0 0;color:rgba(255,255,255,.92);white-space:pre-wrap;overflow-wrap:anywhere}
+.fiche dd.vide{color:rgba(255,255,255,.4);font-style:italic}
+.temp{margin:14px 0 6px;background:rgba(255,255,255,.14);border-radius:999px;height:10px;overflow:hidden}
+.temp span{display:block;height:100%;background:var(--bronze);width:0;transition:width .3s}
+.temp-l{font-weight:700;color:#fff;font-size:.95rem}
+.fiche .alerte{font-size:.82rem;margin:8px 0 0}
+.fiche .alerte.rouge{background:rgba(142,59,46,.4);border-color:rgba(255,255,255,.3);color:#fff}
+.fiche .alerte.cuivre{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+.fiche .btn{width:100%;margin-top:8px}
+.ok-msg{font-size:.82rem;color:var(--bronze);text-align:center;margin-top:6px;min-height:1.2em}
+.synth{display:grid;gap:14px}
+.bloc{border:1px solid var(--sable2);border-radius:16px;padding:16px 18px;background:#fff}
+.bloc h3{font-size:.74rem;letter-spacing:.15em;text-transform:uppercase;color:var(--cuivre);margin:0 0 8px}
+.bloc ul{margin:0;padding-left:18px}
+.bloc li{margin-bottom:6px}
+.grand{font-family:Georgia,serif;font-size:1.5rem;color:var(--nuit);margin:0}
+.src{font-size:.8rem;color:var(--gris);margin-top:8px}
+.cr{width:100%;min-height:360px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;background:#fff;border:1px solid var(--sable2);border-radius:14px;padding:14px}
+.rgpd{font-size:.82rem;color:var(--gris);margin-top:14px}
+@media (max-width:1060px){.wrap{grid-template-columns:minmax(0,1fr) 280px}.etapes{grid-column:1/-1;position:static;flex-direction:row;overflow-x:auto}.etape{flex:0 0 auto}}
+@media (max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}.fiche{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <div class="marque" aria-hidden="true">
+      <svg width="40" height="36" viewBox="0 0 46 40">
+        <circle cx="23" cy="18" r="14" fill="none" stroke="#0B3544" stroke-width="2.2"/>
+        <path d="M4 26 C14 14, 32 14, 42 26" fill="none" stroke="#B86F4C" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="34" cy="7" r="2.6" fill="#B86F4C"/>
+      </svg>
+      <span><b>NORIA</b><small>HORIZON</small></span>
+    </div>
+    <div class="htxt"><span class="eyebrow">Entretien terrain · usage interne</span><h1>Entretien commercial</h1></div>
+    <button class="btn btn-n" id="nouveau" type="button">Nouvel entretien</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="etapes" id="etapes" aria-label="Étapes de l’entretien"></nav>
+  <main class="carnet" id="carnet" aria-live="polite"></main>
+  <aside class="fiche" aria-label="Fiche prospect">
+    <h2>Fiche prospect</h2>
+    <dl id="fiche"></dl>
+    <div class="temp"><span id="tbar"></span></div>
+    <div class="temp-l" id="tlab"></div>
+    <div id="alertes"></div>
+    <button class="btn" id="copierFiche" type="button">Copier la fiche</button>
+    <button class="btn btn-o" id="copierCR" type="button">Copier le compte rendu</button>
+    <button class="btn btn-o" id="copierMail" type="button">Copier le mail de suivi</button>
+    <div class="ok-msg" id="okMsg" role="status"></div>
+  </aside>
+</div>
+
+<script>
+(function(){
+const KEY='noria-entretien-terrain-v1';
+const R={};
+try{Object.assign(R,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+let etape=0;
+const sauver=()=>{try{localStorage.setItem(KEY,JSON.stringify(R));}catch(e){}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+
+const PAS_ACCORD='Pas d’accord', SOUFFRANCE_ALERTE='Souffrance importante évoquée : ne proposez aucune offre. Invitez la personne à consulter un professionnel de santé.';
+
+const ETAPES=[
+{id:'accueil',court:'Accueil',titre:'Accueil',sous:'Se présenter et poser le cadre',blocs:[
+ {t:'info',h:'<p><b>Dites en substance :</b> « Bonjour, je suis … de NORIA HORIZON. NORIA est une maison d’intelligence collective : elle réunit des experts de la formation, du coaching et du conseil, pour offrir le bon regard au bon moment. Je vous propose un échange d’une quinzaine de minutes pour comprendre votre situation et voir comment nous pourrions vous aider. »</p>'},
+ {id:'acc_accord',t:'Accord pour prendre quelques notes pendant l’échange ?',kind:'choice',opts:['Accord',PAS_ACCORD],notes:false,c:'Sans accord, ne notez que le nom et la situation générale.'},
+ {id:'acc_pres',t:'Pouvez-vous vous présenter en quelques mots ?',kind:'area',c:'Laissez parler la personne. Notez le métier, la situation et ce qui l’amène.'}
+]},
+{id:'profil',court:'Profil',titre:'Profil',sous:'Qui est la personne ?',blocs:[
+ {id:'p_nom',t:'Prénom et nom',kind:'text',notes:false},
+ {id:'p_situation',t:'Quelle est votre situation aujourd’hui ?',kind:'choice',opts:['Particulier','Salarié','Manager','Dirigeant','Indépendant / solopreneur','En transition / reconversion'],notes:false},
+ {id:'p_structure',t:'Dans quelle structure, quel secteur, quel poste ?',kind:'text',c:'Laisser vide pour un particulier.'},
+ {id:'p_equipe',t:'Encadrez-vous une équipe ? Si oui, combien de personnes ?',kind:'choice',opts:['Non','1 à 5','6 à 20','Plus de 20'],notes:false},
+ {id:'p_source',t:'Comment avez-vous connu NORIA ?',kind:'choice',opts:['LinkedIn','Bouche-à-oreille','Site internet','Événement','Autre'],notes:false}
+]},
+{id:'besoin',court:'Besoin',titre:'Besoin',sous:'Comprendre ce qui se joue',blocs:[
+ {id:'b_point',t:'Qu’est-ce qui vous bloque ou vous insatisfait en ce moment, professionnellement ou personnellement ?',kind:'area',c:'Attendre la réponse. Notez le point précis, avec ses mots. Ne proposez encore rien.'},
+ {id:'b_essais',t:'Avez-vous déjà essayé de travailler ce point ? Qu’est-ce qui a marché, et qu’est-ce qui n’a pas marché ?',kind:'area',c:'Ce qui a déjà été tenté dit beaucoup sur ce qui sera accepté.'},
+ {id:'b_horizon',t:'Où souhaiteriez-vous que votre situation en soit dans un an ?',kind:'area',c:'Notez l’écart entre aujourd’hui et l’objectif.'},
+ {id:'b_sujet',t:'Sur quel sujet porte surtout la demande ?',kind:'choice',opts:['Management et leadership','Communication et relations','Confiance et identité','Sens au travail et bien-être','Reconversion et transition','Développement commercial et stratégie','Compétences techniques','Ressources humaines et recrutement','Prévention des risques','Autre'],notes:false},
+ {id:'b_nb',t:'Quelles compétences souhaite-t-elle développer en priorité, et pour combien de personnes ?',kind:'text',c:'Question de découverte du kit NORIA. Précisez ensuite l’échéance et le format souhaité.'},
+ {id:'b_souffrance',t:'La personne décrit-elle une souffrance importante (épuisement, détresse) ?',kind:'check',alerte:'rouge',alerteTexte:SOUFFRANCE_ALERTE,c:'Si oui, ne proposez aucune offre.'}
+]},
+{id:'decideur',court:'Décideur',titre:'Décideur et budget',sous:'Qui décide, qui finance, quelle échéance',blocs:[
+ {id:'d_decideur',t:'Qui décide de l’engagement ?',kind:'choice',opts:['Moi','Une autre personne','Pas encore défini'],notes:false,c:'Si quelqu’un d’autre décide, demandez qui, et si la personne peut lui présenter NORIA.'},
+ {id:'d_financeur',t:'Qui finance un accompagnement ?',kind:'choice',opts:['Je finance','L’entreprise finance','À voir'],notes:false,c:'Si l’entreprise finance, la demande relève d’une offre entreprise : à transmettre à Florian ou à Denis.',alerte:'cuivre',alerteTexte:'Financement par l’entreprise : demande d’offre entreprise, à transmettre à Florian ou à Denis.',alerteSi:'L’entreprise finance'},
+ {id:'d_budget',t:'Pour votre développement, vous situeriez-vous plutôt dans quelle tranche par mois ?',kind:'choice',opts:['Moins de 50 €','Entre 50 et 100 €','Plus de 100 €','Pas de réponse'],notes:false,c:'Demandez une tranche, pas un montant. Ne proposez rien au-dessus de la tranche donnée.'},
+ {id:'d_echeance',t:'Quelle échéance la personne vise-t-elle ?',kind:'date',notes:false,c:'Date de démarrage ou de décision souhaitée, si elle la donne.'}
+]},
+{id:'presentation',court:'Présentation',titre:'Ce que vous présentez',sous:'Choisir la bonne porte',blocs:[
+ {t:'info',h:'<table><tr><th>Besoin</th><th>Porte à présenter</th></tr><tr><td>Recul avant toute décision</td><td><b>Instant Horizon</b> : échange offert, 45 à 60 min, sans engagement.</td></tr><tr><td>Suivi régulier, particulier ou indépendant</td><td><b>Continuum</b> : Sessions Horizon, Cercles NORIA, Ask NORIA, ressources.</td></tr><tr><td>Suivi régulier, pour une entreprise</td><td><b>Continuum Entreprise</b> : accès nominatifs.</td></tr><tr><td>Ateliers réservés à une entreprise</td><td><b>Continuum INTRA</b> : sur devis.</td></tr><tr><td>Formation pour une équipe, dans l’entreprise</td><td><b>Formation INTRA</b> : sur devis.</td></tr><tr><td>Formation ouverte à plusieurs entreprises</td><td><b>Formation INTER</b> : dates et places confirmées uniquement.</td></tr><tr><td>Situation complexe, causes incertaines</td><td><b>NORIA Prisme</b> : diagnostic, sur devis.</td></tr></table>'},
+ {id:'pr_plaquette',t:'Avez-vous présenté la plaquette NORIA HORIZON ?',kind:'choice',opts:['Oui','Non'],notes:false},
+ {id:'pr_porte',t:'Quelle porte avez-vous réellement présentée ?',kind:'choice',opts:['Instant Horizon','Continuum','Continuum Entreprise','Continuum INTRA','Formation INTRA','Formation INTER','NORIA Prisme','Accompagnement sur devis','Aucune pour l’instant'],notes:false,c:'Notez ce qui a été présenté, pas ce qui était prévu.'}
+]},
+{id:'qualification',court:'Qualification',titre:'Qualification',sous:'Périmètre, suivi, financement',blocs:[
+ {id:'q_perimetre',t:'Le besoin relève-t-il de ce que propose NORIA ?',kind:'choice',opts:['Oui, dans le périmètre','Partiellement','Hors périmètre'],notes:false,c:'Hors périmètre : orientez honnêtement, sans vendre.'},
+ {id:'q_suivi',t:'Seriez-vous ouvert à un suivi régulier sur plusieurs semaines, plutôt qu’une séance isolée ?',kind:'choice',opts:['Oui','Non','Hésitant'],notes:false,c:'Si non, ne forcez pas Continuum : proposez un accompagnement sur devis ou Instant Horizon.'},
+ {id:'q_finance',t:'Une piste de financement existe-t-elle (OPCO, plan de développement des compétences, autre) ?',kind:'choice',opts:['Piste à vérifier','Aucune','Ne sait pas'],notes:false,c:'NORIA peut documenter le programme et le devis. Les critères de financement sont vérifiés avant engagement.',alerte:'cuivre',alerteTexte:'Ne jamais garantir une prise en charge OPCO, CPF ou Qualiopi. Les critères dépendent de la branche et des fonds disponibles.',alerteSi:'Piste à vérifier'},
+ {id:'q_note',t:'Ce que la personne a dit qui compte pour la suite',kind:'area',c:'Une phrase, dans ses mots.'}
+]},
+{id:'proposition',court:'Proposition',titre:'Proposition',sous:'Ce qu’il faut dire, selon la porte présentée',dyn:'proposition',blocs:[
+ {id:'pp_reaction',t:'Réaction de la personne à la proposition',kind:'area'}
+]},
+{id:'objections',court:'Objections',titre:'Si la personne hésite',sous:'Répondre avec la promesse exacte',dyn:'objections',blocs:[]},
+{id:'conclusion',court:'Conclusion',titre:'Conclure et suivre',sous:'Décision, relance, suite',blocs:[
+ {id:'c_decision',t:'Où en est la personne ?',kind:'choice',opts:['Oui, on démarre','À réfléchir','Non pour l’instant'],notes:false,c:'Quelle que soit la réponse, remerciez et confirmez la suite.'},
+ {id:'c_relance',t:'Date de la prochaine étape (rappel, envoi, rendez-vous)',kind:'date',notes:false,c:'Une date précise vaut mieux qu’un « on se reparle ».'},
+ {id:'c_suite',t:'Suite à donner et responsable',kind:'area',c:'Qui fait quoi : envoi du lien, rappel, transmission à un expert ou à Florian ou Denis.'},
+ {id:'c_contact',t:'Coordonnées à reporter (uniquement ce que la personne a donné)',kind:'text',notes:false}
+]},
+{id:'synthese',court:'Synthèse',titre:'Synthèse et profil',sous:'Ce que vous avez entendu, en un coup d’œil',dyn:'synthese',blocs:[]}
+];
+
+const LIBELLE={p_nom:'Prénom et nom',p_situation:'Situation',p_structure:'Structure et poste',p_equipe:'Équipe encadrée',p_source:'Connu de NORIA par',b_point:'Besoin exprimé',b_essais:'Déjà essayé',b_horizon:'Vision à un an',b_sujet:'Sujet',b_nb:'Compétences et nombre',b_souffrance:'Souffrance évoquée',d_decideur:'Décideur',d_financeur:'Financement',d_budget:'Tranche budgétaire',d_echeance:'Échéance visée',pr_plaquette:'Plaquette présentée',pr_porte:'Porte présentée',q_perimetre:'Périmètre',q_suivi:'Suivi régulier',q_finance:'Piste de financement',q_note:'Point clé',pp_reaction:'Réaction à la proposition',acc_accord:'Accord pour les notes',c_decision:'Décision',c_relance:'Prochaine étape',c_suite:'Suite à donner',c_contact:'Coordonnées'};
+
+function valeur(id){return R[id]||'';}
+
+function score(){
+  let p=0;
+  const v=k=>String(R[k]||'').trim();
+  if(v('b_point').length>=15)p+=2;
+  if(v('b_horizon'))p+=1;
+  if(v('b_sujet'))p+=1;
+  if(R.d_decideur==='Moi')p+=2;else if(R.d_decideur==='Une autre personne')p+=1;
+  if(R.d_budget==='Plus de 100 €')p+=2;else if(R.d_budget==='Entre 50 et 100 €'||R.d_budget==='Moins de 50 €')p+=1;
+  if(R.d_financeur==='Je finance'||R.d_financeur==='L’entreprise finance')p+=1;
+  if(R.q_suivi==='Oui')p+=2;else if(R.q_suivi==='Hésitant')p+=1;
+  if(R.pr_porte&&R.pr_porte!=='Aucune pour l’instant')p+=1;
+  if(R.c_decision==='Oui, on démarre')p+=3;else if(R.c_decision==='À réfléchir')p+=1;
+  if(v('c_relance'))p+=1;
+  let t;
+  if(R.b_souffrance)t='Suspendu : pas d’offre';
+  else if(R.q_perimetre==='Hors périmètre')t='Hors périmètre';
+  else if(p>=11&&R.c_decision==='Oui, on démarre'&&R.d_decideur==='Moi')t='Chaud : prêt pour la signature (à confirmer)';
+  else if(p>=7)t='Chaud';
+  else if(p>=4)t='Tiède';
+  else t='Froid';
+  return {p:p,max:16,t:t};
+}
+
+function profilType(){
+  const map={'Particulier':'Particulier','Salarié':'Salarié','Manager':'Manager','Dirigeant':'Dirigeant','Indépendant / solopreneur':'Indépendant','En transition / reconversion':'En transition'};
+  let s=map[R.p_situation]||'Situation non précisée';
+  if(R.p_equipe&&R.p_equipe!=='Non')s+=' · encadre '+R.p_equipe.toLowerCase();
+  if(R.b_sujet)s+=' · sujet : '+R.b_sujet.toLowerCase();
+  return s;
+}
+
+function proposition(){
+  if(R.b_souffrance)return '<div class="alerte rouge">'+esc(SOUFFRANCE_ALERTE)+'</div>';
+  const porte=R.pr_porte;
+  if(!porte||porte==='Aucune pour l’instant')return '<div class="prop"><h3>Choisir la porte d’abord</h3><p>Revenez à l’étape « Présentation » : la proposition adaptée s’affichera ici.</p></div>';
+  const besoin=R.b_point?'« '+esc(R.b_point)+' »':'<span class="blanc">ce qu’elle a dit au besoin</span>';
+  const blocs={
+   'Instant Horizon':'<h3>Instant Horizon</h3><p>Échange offert de 45 à 60 minutes, sans engagement, pour clarifier le besoin et orienter vers une solution. Non obligatoire si le besoin est précis.</p><p class="script">« Avant de décider quoi que ce soit, prenons un temps pour clarifier votre situation. C’est offert, et sans engagement. »</p>',
+   'Continuum':'<h3>Continuum</h3><p>Pionniers : <b>39 € par mois pendant 6 mois</b>, sans engagement, puis 59 € par mois, dans la limite des places de lancement (30). Individuel : 59 € par mois ou 590 € par an. <span class="blanc">Vérifiez les places restantes avant de citer l’offre.</span></p><p class="script">« Pour travailler sur '+besoin+', le plus simple est de commencer par Continuum : des sessions, des cercles et une question à un expert chaque mois. »</p>',
+   'Continuum Entreprise':'<h3>Continuum Entreprise</h3><p>E5 (5 accès nominatifs) : 249 € par mois ou 2 490 € par an. E10 (10 accès) : 449 € par mois ou 4 490 € par an. Au-delà de 10 accès : sur devis. <b>Tarifs de référence, en attente de validation par la direction.</b></p>',
+   'Continuum INTRA':'<h3>Continuum INTRA</h3><p>Ateliers réservés à l’entreprise, sur devis, sans abonnement obligatoire. Organisez un cadrage avec NORIA. Ne promettez ni format, ni nombre d’ateliers, ni prix forfaitaire avant validation.</p>',
+   'Formation INTRA':'<h3>Formation INTRA</h3><p>Formation dédiée à l’entreprise, adaptée à ses objectifs. Durée, modalités et prix sur devis. Transmettez le besoin pour devis.</p>',
+   'Formation INTER':'<h3>Formation INTER</h3><p>Proposez uniquement les dates et places confirmées par NORIA. Référence HT par personne : Devenir Manager 720 € (14 h), Feedback Mindset 400 € (7 h), Manager avec l’IA 430 € (8 h), Microsoft Copilot Chat 240 € (4 h). Vous ne pouvez pas modifier ces tarifs.</p>',
+   'NORIA Prisme':'<h3>NORIA Prisme</h3><p>Diagnostic pluridisciplinaire pour une situation complexe ou mal comprise. À partir de 1 290 € HT pour un périmètre ciblé ; diagnostic élargi sur devis. Le prix d’appel ne correspond pas à un diagnostic illimité.</p>',
+   'Accompagnement sur devis':'<h3>Accompagnement sur devis</h3><p>Parcours individualisé avec un ou plusieurs experts NORIA, construit pour la personne sur une plus longue période. Proposition sur devis.</p>'
+  };
+  let h='<div class="prop">'+(blocs[porte]||'<h3>'+esc(porte)+'</h3>')+'</div>';
+  if(R.q_suivi==='Non'&&porte.indexOf('Continuum')===0){
+   h+='<div class="alerte cuivre">Pas de goût pour le suivi régulier : ne forcez pas Continuum. Proposez un <b>accompagnement individualisé, sur devis</b>, ou Instant Horizon.</div>';
+  }
+  if(R.d_financeur==='L’entreprise finance'){
+   h+='<div class="alerte cuivre">Financement par l’entreprise : transmettez la demande à Florian ou à Denis pour une offre entreprise.</div>';
+  }
+  h+='<div class="alerte cuivre">Ne jamais promettre une prise en charge OPCO, CPF ou Qualiopi. Ne jamais garantir un résultat.</div>';
+  return h;
+}
+
+const OBJECTIONS=[
+ ['« C’est trop cher. »','Demandez : trop cher par rapport à quoi ? Pour un particulier, Pionniers est à 39 € par mois pendant 6 mois, sans engagement : on peut arrêter à tout moment. Pour une entreprise, revenez au besoin avant de parler de prix.'],
+ ['« Je n’ai pas le temps. »','Une Session Horizon dure 75 à 90 minutes, un Cercle NORIA 60 minutes. La personne choisit son rythme. Demandez ce qui prend le plus de temps aujourd’hui : c’est souvent là que se trouve le besoin.'],
+ ['« Je dois en parler à quelqu’un. »','C’est légitime. Proposez d’envoyer un récapitulatif écrit à partager, et fixez tout de suite une date de rappel.'],
+ ['« Je ne sais pas si ça marchera pour moi. »','Revenez à ce que la personne veut voir dans un an, et à ce qui n’a pas marché jusqu’ici. Expliquez en quoi un regard extérieur régulier est différent. Ne promettez aucun résultat.'],
+ ['« Je préfère une seule séance. »','Proposez Instant Horizon : un premier échange offert, sans engagement.'],
+ ['« Nous avons déjà un organisme. »','Sur quels besoins précis pourriez-vous avoir besoin d’un complément ?'],
+ ['« Pas de budget. »','Quelles priorités souhaitez-vous néanmoins préparer ? Revenez à la tranche donnée en « Décideur et budget ».'],
+ ['« Pas le moment. »','Quand travaillez-vous habituellement sur vos prochains projets ? Notez la date évoquée et fixez un rappel.'],
+ ['« Est-ce finançable ? »','NORIA vérifiera les conditions applicables à la prestation. Ne promettez jamais une prise en charge OPCO, CPF ou Qualiopi.'],
+ ['« Mon besoin est encore flou. »','Proposez Instant Horizon : un échange offert et sans engagement pour clarifier avant de décider.']
+];
+
+function renderObjections(){
+  return '<div class="info"><p>Commencez par comprendre l’objection, puis répondez avec la promesse exacte. Notez ce qui a été dit.</p></div>'+
+   OBJECTIONS.map(o=>'<details class="obj"><summary>'+esc(o[0])+'</summary><p>'+esc(o[1])+'</p></details>').join('');
+}
+
+function renderSynthese(){
+  const s=score();
+  const alertes=[];
+  if(R.b_souffrance)alertes.push(['rouge',SOUFFRANCE_ALERTE]);
+  if(R.q_perimetre==='Hors périmètre')alertes.push(['cuivre','Hors périmètre : orientez honnêtement, sans vendre.']);
+  if(R.d_financeur==='L’entreprise finance')alertes.push(['cuivre','Financée par l’entreprise : demande d’offre entreprise, à transmettre à Florian ou à Denis.']);
+  if(R.q_finance==='Piste à vérifier')alertes.push(['cuivre','Vérifier les conditions de financement avant d’annoncer quoi que ce soit.']);
+  if(R.acc_accord===PAS_ACCORD)alertes.push(['cuivre','Pas d’accord pour les notes : ne gardez que le nom et la situation générale.']);
+  let h='<div class="synth">';
+  h+='<div class="bloc"><h3>Température</h3><p class="grand">'+esc(s.t)+'</p><p class="src">Indicateur de travail, à ajuster après quelques entretiens. Score : '+s.p+' / '+s.max+'.</p></div>';
+  h+='<div class="bloc"><h3>Profil du prospect</h3><p class="grand" style="font-size:1.15rem">'+esc(profilType())+'</p><p class="src">Construit uniquement à partir des réponses données pendant l’entretien.</p></div>';
+  h+='<div class="bloc"><h3>Ce qu’il a dit</h3><ul>';
+  [['b_point','Besoin'],['b_essais','Déjà essayé'],['b_horizon','Dans un an'],['d_decideur','Décideur'],['d_budget','Tranche'],['q_suivi','Suivi régulier'],['pr_porte','Porte présentée'],['c_decision','Décision'],['c_relance','Prochaine étape']].forEach(([k,l])=>{
+   let v=R[k]; if(k==='c_relance'&&v)v=new Date(v+'T12:00').toLocaleDateString('fr-FR');
+   h+='<li><b>'+esc(l)+' :</b> '+(v?esc(v):'<span style="color:var(--gris)">non renseigné</span>')+'</li>';
+  });
+  h+='</ul></div>';
+  h+='<div class="bloc"><h3>Suite à donner</h3><p>'+(R.c_suite?esc(R.c_suite):'<span style="color:var(--gris)">À renseigner à l’étape « Conclusion ».</span>')+'</p></div>';
+  if(alertes.length)h+='<div class="bloc"><h3>Points de vigilance</h3>'+alertes.map(a=>'<div class="alerte '+a[0]+'">'+esc(a[1])+'</div>').join('')+'</div>';
+  h+='<div class="bloc"><h3>Repères généraux (non individuels)</h3><ul>'+
+   '<li>Dirigeants de PME : une enquête Bpifrance Université auprès de 515 dirigeants de PME et ETI indique que 91 % jugent la formation importante, mais que moins de 4 sur 10 se sont formés au cours des deux dernières années. Seuls 12 % veulent se former pour répondre à un problème opérationnel concret.</li>'+
+   '<li>Isolement : une étude Bpifrance LeLab décrit la solitude des dirigeants de PME. Un espace d’échange entre pairs peut répondre à ce besoin.</li>'+
+   '<li>Financement : les prises en charge OPCO dépendent de la branche professionnelle et des fonds disponibles. Ne présumez jamais de l’éligibilité.</li>'+
+   '</ul><p class="src">Sources : Bpifrance Université (enquête sur 515 dirigeants, via Le Journal des Entreprises) ; Bpifrance LeLab (via Journal du Net) ; OPCO EP, fiche de financement ; Certiforma, mise à jour juillet 2026.</p></div>';
+  h+='</div>';
+  return h;
+}
+
+function compteRendu(){
+  const s=score();
+  const L=['COMPTE RENDU D’ENTRETIEN · NORIA HORIZON','Date : '+new Date().toLocaleDateString('fr-FR'),''];
+  const ordre=['p_nom','p_situation','p_structure','p_equipe','p_source','b_point','b_essais','b_horizon','b_sujet','b_nb','b_souffrance','d_decideur','d_financeur','d_budget','d_echeance','pr_plaquette','pr_porte','q_perimetre','q_suivi','q_finance','q_note','pp_reaction','c_decision','c_relance','c_suite','c_contact'];
+  ordre.forEach(k=>{
+    let v=R[k]; if(!v)return;
+    if(k==='b_souffrance')v='Oui';
+    if(k==='c_relance'||k==='d_echeance')v=new Date(v+'T12:00').toLocaleDateString('fr-FR');
+    L.push(LIBELLE[k]+' : '+v);
+  });
+  L.push('','PROFIL : '+profilType(),'TEMPÉRATURE (indicateur de travail) : '+s.t+' · '+s.p+'/'+s.max);
+  Object.keys(R).filter(k=>k.indexOf('n_')===0&&String(R[k]).trim()).forEach(k=>L.push('Note ('+(LIBELLE[k.slice(2)]||k.slice(2))+') : '+R[k]));
+  return L.join('\n');
+}
+function fiche(){
+  const s=score();
+  const cles=['p_nom','p_situation','p_structure','p_equipe','b_point','b_sujet','d_decideur','d_financeur','d_budget','pr_porte','q_suivi','c_decision','c_relance'];
+  $('#fiche').innerHTML=cles.map(k=>{let v=R[k]||''; if(k==='c_relance'&&v)v=new Date(v+'T12:00').toLocaleDateString('fr-FR'); return '<dt>'+esc(LIBELLE[k])+'</dt><dd'+(v?'':' class="vide"')+'>'+esc(v||'—')+'</dd>';}).join('');
+  $('#tbar').style.width=Math.round(s.p/s.max*100)+'%';
+  $('#tlab').textContent=s.t;
+  let a='';
+  if(R.b_souffrance)a+='<div class="alerte rouge">Souffrance évoquée : ne proposez aucune offre.</div>';
+  if(R.q_perimetre==='Hors périmètre')a+='<div class="alerte cuivre">Hors périmètre.</div>';
+  if(R.d_financeur==='L’entreprise finance')a+='<div class="alerte cuivre">Demande d’offre entreprise.</div>';
+  $('#alertes').innerHTML=a;
+}
+function mail(){
+  const nom=(R.p_nom||'').trim();
+  const salut=nom?'Bonjour '+nom.split(/\s+/).slice(-1)[0]+',':'Bonjour,';
+  return salut+'\n\nMerci pour notre échange. Comme convenu, voici le récapitulatif.\n\nLe point que vous souhaitez faire évoluer : '+(R.b_point||'…')+'\nLa porte présentée : '+(R.pr_porte||'…')+'\nLa prochaine étape : '+(R.c_suite||'…')+(R.c_relance?' (le '+new Date(R.c_relance+'T12:00').toLocaleDateString('fr-FR')+')':'')+'\n\nBien cordialement,\nNORIA HORIZON';
+}
+
+function bloc(b){
+  if(b.t==='info')return '<div class="info">'+b.h+'</div>';
+  let h='<div class="q"><p class="qt">'+esc(b.t)+'</p>';
+  if(b.c)h+='<p class="qc">'+esc(b.c)+'</p>';
+  if(b.kind==='choice'){
+    h+='<div class="choix">'+b.opts.map(o=>'<button type="button" class="chip" data-choix="'+b.id+'" data-v="'+esc(o)+'" aria-pressed="'+(R[b.id]===o)+'">'+esc(o)+'</button>').join('')+'</div>';
+  } else if(b.kind==='text'){
+    h+='<input type="text" data-q="'+b.id+'" value="'+esc(R[b.id]||'')+'" aria-label="'+esc(b.t)+'">';
+  } else if(b.kind==='date'){
+    h+='<input type="date" data-q="'+b.id+'" value="'+esc(R[b.id]||'')+'" aria-label="'+esc(b.t)+'">';
+  } else if(b.kind==='area'){
+    h+='<textarea data-q="'+b.id+'" aria-label="'+esc(b.t)+'">'+esc(R[b.id]||'')+'</textarea>';
+  } else if(b.kind==='check'){
+    h+='<label class="chk"><input type="checkbox" data-chk="'+b.id+'"'+(R[b.id]?' checked':'')+'> Oui</label>';
+  }
+  if(b.alerte&&b.alerteSi&&R[b.id]===b.alerteSi)h+='<div class="alerte '+b.alerte+'">'+esc(b.alerteTexte)+'</div>';
+  if(b.alerte&&!b.alerteSi&&b.kind==='check'&&R[b.id])h+='<div class="alerte '+b.alerte+'">'+esc(b.alerteTexte)+'</div>';
+  if(b.kind==='choice'&&b.alerteSi&&R[b.id]===b.alerteSi&&!b.alerteTexte)h+='';
+  if((b.kind==='choice'||b.kind==='text'||b.kind==='date'||b.kind==='check')&&b.notes!==false){
+    h+='<label class="nlab">Notes<textarea data-n="'+b.id+'">'+esc(R['n_'+b.id]||'')+'</textarea></label>';
+  }
+  return h+'</div>';
+}
+
+function renderNav(){
+  $('#etapes').innerHTML=ETAPES.map((e,i)=>'<button type="button" class="etape'+(i<etape?' ok':'')+'" data-step="'+i+'"'+(i===etape?' aria-current="step"':'')+'><span class="pt">'+(i<etape?'✓':(i+1))+'</span>'+esc(e.court)+'</button>').join('');
+}
+function renderEtape(){
+  const e=ETAPES[etape];
+  let h='<p class="sec-titre">'+esc(e.titre)+'</p><h2 class="sec-sous">'+esc(e.sous)+'</h2>';
+  if(e.dyn==='proposition')h+=proposition()+'<div class="q">'+e.blocs.map(bloc).join('')+'</div>';
+  else if(e.dyn==='objections')h+=renderObjections();
+  else if(e.dyn==='synthese')h+=renderSynthese()+'<div class="bloc" style="margin-top:14px"><h3>Compte rendu</h3><textarea class="cr" id="cr" readonly>'+esc(compteRendu())+'</textarea><p class="rgpd">Ne notez que ce que la personne a accepté de partager. Pas de données de santé, d’opinions, d’origine ou de situation judiciaire.</p></div>';
+  else h+=e.blocs.map(bloc).join('');
+  h+='<div class="nav">'+(etape>0?'<button class="btn btn-o" type="button" data-go="-1">← Précédent</button>':'<span></span>')+(etape<ETAPES.length-1?'<button class="btn" type="button" data-go="1">Suivant →</button>':'')+'</div>';
+  $('#carnet').innerHTML=h;
+  renderNav(); fiche(); sauver();
+}
+
+function copier(t,msg){
+  const fin=m=>{$('#okMsg').textContent=m;setTimeout(()=>$('#okMsg').textContent='',3500);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(()=>fin(msg),()=>repli());
+  } else repli();
+  function repli(){
+    const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();
+    let ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    a.remove();fin(ok?msg:'Copie impossible ici : sélectionnez le texte à la main.');
+  }
+}
+
+document.addEventListener('click',e=>{
+  const ch=e.target.closest('[data-choix]');
+  if(ch){const id=ch.dataset.choix,v=ch.dataset.v;R[id]=R[id]===v?'':v;sauver();renderEtape();return;}
+  const st=e.target.closest('[data-step]');
+  if(st){etape=+st.dataset.step;renderEtape();window.scrollTo({top:0,behavior:'smooth'});return;}
+  const g=e.target.closest('[data-go]');
+  if(g){etape=Math.max(0,Math.min(ETAPES.length-1,etape+ +g.dataset.go));renderEtape();window.scrollTo({top:0,behavior:'smooth'});return;}
+  if(e.target.id==='nouveau'){
+    if(confirm('Effacer cet entretien et repartir de zéro ?')){
+      Object.keys(R).forEach(k=>delete R[k]);etape=0;sauver();renderEtape();
+    }
+    return;
+  }
+  if(e.target.id==='copierFiche'){copier(fichesTexte(),'Fiche copiée.');return;}
+  if(e.target.id==='copierCR'){copier(compteRendu(),'Compte rendu copié.');return;}
+  if(e.target.id==='copierMail'){copier(mail(),'Mail copié.');return;}
+});
+function fichesTexte(){
+  const s=score();
+  return 'FICHE PROSPECT NORIA · '+new Date().toLocaleDateString('fr-FR')+'\n'+Object.keys(LIBELLE).filter(k=>R[k]).map(k=>LIBELLE[k]+' : '+R[k]).join('\n')+'\n\nPROFIL : '+profilType()+'\nTEMPÉRATURE : '+s.t+' · '+s.p+'/'+s.max;
+}
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset&&el.dataset.n){R['n_'+el.dataset.n]=el.value;}
+  else if(el.dataset&&el.dataset.q){R[el.dataset.q]=el.value;}
+  else return;
+  sauver();fiche();
+});
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.dataset&&el.dataset.chk){R[el.dataset.chk]=el.checked;sauver();renderEtape();}
+  else if(el.dataset&&el.dataset.q&&el.type==='date'){R[el.dataset.q]=el.value;sauver();renderEtape();}
+});
+renderEtape();
+})();
+</script>
+</body>
+</html>
