@@ -42,8 +42,8 @@
       <p class="cat-eyebrow">${esc(categoryMap.get(k) || k)}</p>
       <h3>${esc(c.title)}</h3>
       <p class="cat-desc">${esc(c.description)}</p>
-      ${c.expert ? `<p class="cat-expert">Avec ${esc(c.expert)}</p>` : ''}
-      ${meta ? `<p class="cat-meta">${meta}</p>` : ''}
+      <p class="cat-expert">${c.expert ? `Avec ${esc(c.expert)}` : '&nbsp;'}</p>
+      <p class="cat-meta">${meta || '&nbsp;'}</p>
       <p class="cat-price">${cardPrice(c)}</p>
       <a class="cat-btn" href="${courseHref(c)}">Voir la fiche</a>
     </article>`;

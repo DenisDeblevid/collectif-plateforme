@@ -625,6 +625,25 @@ window.NORIA_DATA = {
       "taxNote": ""
     },
     {
+      "id": "boire-a-la-source",
+      "type": "coaching",
+      "title": "Boire à la source",
+      "expert": "Denis Deblevid",
+      "hours": null,
+      "format": "Visio, en petit groupe de 10 personnes maximum",
+      "description": "Une journée pour vous poser les bonnes questions, et trouver vos propres réponses.",
+      "longDescription": "Une journée pour vous poser les bonnes questions, et trouver vos propres réponses. L’accompagnant pose des questions et guide la réflexion. Il ne décide pas à votre place : les réponses qui comptent sont les vôtres.",
+      "group": "10 personnes maximum",
+      "objectives": [],
+      "categories": [
+        "efficacite"
+      ],
+      "tarif": "350 €",
+      "taxNote": "TVA non applicable, art. 293 B du CGI.",
+      "pdf": "/journee-boire-a-la-source.pdf",
+      "quoteUrl": "contact.html?objet=coaching"
+    },
+    {
       "id": "coaching-individuel",
       "type": "coaching",
       "title": "Coaching & prise de recul",
@@ -649,25 +668,6 @@ window.NORIA_DATA = {
       "pdf": null,
       "quoteUrl": "contact.html?objet=coaching",
       "taxNote": ""
-    },
-    {
-      "id": "boire-a-la-source",
-      "type": "coaching",
-      "title": "Boire à la source",
-      "expert": "Denis Deblevid",
-      "hours": null,
-      "format": "Visio, en petit groupe de 10 personnes maximum",
-      "description": "Une journée pour vous poser les bonnes questions, et trouver vos propres réponses.",
-      "longDescription": "Une journée pour vous poser les bonnes questions, et trouver vos propres réponses. L’accompagnant pose des questions et guide la réflexion. Il ne décide pas à votre place : les réponses qui comptent sont les vôtres.",
-      "group": "10 personnes maximum",
-      "objectives": [],
-      "categories": [
-        "efficacite"
-      ],
-      "tarif": "350 €",
-      "taxNote": "TVA non applicable, art. 293 B du CGI.",
-      "pdf": "/journee-boire-a-la-source.pdf",
-      "quoteUrl": "contact.html?objet=coaching"
     },
     {
       "id": "reussir-sa-reconversion-professionnelle",

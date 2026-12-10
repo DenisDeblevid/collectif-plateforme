@@ -50,3 +50,9 @@
   #formations-catalogue .cat-detail h2 { font-size: 1.5rem; }
   #formations-catalogue .cat-grid { grid-template-columns: 1fr; }
 }
+
+/* Alignement des cartes : titre, expert, durée/format, description et prix sur les mêmes lignes */
+#formations-catalogue .cat-card h3 { min-height: 2.6em; }
+#formations-catalogue .cat-desc { min-height: 7.8em; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+#formations-catalogue .cat-expert { min-height: 1.5em; }
+#formations-catalogue .cat-meta { min-height: 2.2em; align-items: flex-start; }
