@@ -239,7 +239,20 @@ const experts = {
       "« De la publicité au rendez-vous, je construis tout le système d'acquisition. »",
       "Sa conviction : l'enjeu n'est pas de générer plus de leads, mais de générer plus de bonnes opportunités pour l'entreprise ou l'entrepreneur."
     ],
-    tags:['Publicité Facebook & Instagram','Génération de prospects','Tunnels de vente','Automatisation IA','Qualification des prospects','Optimisation des conversions']
+    tags:['Publicité Facebook & Instagram','Génération de prospects','Tunnels de vente','Automatisation IA','Qualification des prospects','Optimisation des conversions'],
+    offre:{
+      titre:"Acquisition clients & performance publicitaire",
+      accroche:"Trois solutions Meta Ads pour les TPE et PME qui souhaitent développer un dispositif d'acquisition mesurable grâce à Meta Ads (Facebook et Instagram).",
+      pourQui:"Les TPE et PME qui souhaitent développer un dispositif d'acquisition mesurable grâce à Meta Ads.",
+      objectif:"Attirer les bons prospects. Structurer votre acquisition. Piloter votre croissance.",
+      deroule:"Un premier échange gratuit et sans engagement pour identifier la solution adaptée à votre activité, puis l'une des trois solutions :<br>1. Pilotage publicitaire : gestion et optimisation de vos campagnes Meta Ads, à partir de 800 € HT / mois.<br>2. Système d'acquisition : construction des pages, du suivi et des relances, à partir de 3 500 € HT, puis 800 € HT / mois.<br>3. Acquisition événementielle : atelier présentiel promu via Meta Ads, à partir de 3 500 € HT, puis 590 € HT par édition.",
+      format:"Tarifs HT. Délais annoncés : 4 semaines pour le système d'acquisition, 3 semaines pour l'acquisition événementielle. Engagement initial de 3 mois pour le pilotage et le système d'acquisition.",
+      repartir:"Un dispositif d'acquisition mesurable. Le budget publicitaire est en supplément, payé directement à Meta. Le compte publicitaire et les données restent au client.",
+      prix:"À partir de 800 € HT / mois",
+      prixNote:"Trois solutions. Tarifs HT, détaillés ci-dessus.",
+      reserverLabel:"Présenter mon projet",
+      reserverUrl:"agir-avec-noria/contact.html?objet=publicite-acquisition"
+    }
   },
   remi: {
     photo:'Remi-Rozier.png',
