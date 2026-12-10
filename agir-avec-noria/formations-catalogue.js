@@ -120,7 +120,7 @@
           ${modal ? `<div><h3>Modalités</h3>${modal}</div>` : ''}
         </div>` : ''}
       </article>`;
-    window.scrollTo(0, 0);
+    const titre = document.querySelector('.cat-detail'); window.scrollTo(0, titre ? titre.getBoundingClientRect().top + window.scrollY - 90 : 0);
   }
 
   function route() {
