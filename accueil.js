@@ -243,7 +243,7 @@
   window.addEventListener('scroll', majRetour, { passive:true });
   b.addEventListener('click', function(){
     var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top:0, behavior: reduit ? 'auto' : 'smooth' });
+    (typeof remonterFenetre==='function' ? remonterFenetre() : window.scrollTo({ top:0, behavior: reduit ? 'auto' : 'smooth' }));
   });
   majRetour();
 })();

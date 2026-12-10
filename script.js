@@ -1030,3 +1030,21 @@ function openOffre(id){
 }
 
 initOffres();
+
+
+/* Bouton Remonter : agit sur la fenêtre ouverte par-dessus le site, sinon sur la page */
+function remonterFenetre(){
+  var ouverte = ['agirOverlay','intraOverlay','porte-prisme','porte-experts'].map(function(id){ return document.getElementById(id); })
+    .filter(function(o){ return o && o.classList.contains('open'); })[0];
+  if(ouverte){
+    var fr = ouverte.querySelector('iframe');
+    if(fr && fr.contentWindow){ try{ fr.contentWindow.scrollTo({top:0,behavior:'smooth'}); }catch(e){} }
+    Array.prototype.forEach.call(ouverte.querySelectorAll('*'), function(el){
+      if(el.scrollTop > 0) el.scrollTop = 0;
+    });
+    return;
+  }
+  var modale = document.querySelector('.modal-overlay.open .modal, .service-overlay.open .service-modal, .devis-overlay.open .devis-modal, .map-overlay.open .map-modal');
+  if(modale){ modale.scrollTop = 0; return; }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
