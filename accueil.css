@@ -322,3 +322,16 @@
 .team-location.locatable { height:28px; box-sizing:border-box; margin-top:0; }
 .pp-btn.p1, .pp-btn.p2 { display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; height:48px; min-width:300px; border:1px solid transparent; }
 .pp-btn.p2 { border-color:rgba(232,220,201,.6); }
+
+/* La Pause Noria — encart accueil (entre NORIA Prisme et Experts) */
+.pause-home{background:#e8dcc9;padding:58px 0}
+.pause-home .wrap{max-width:1180px;margin:auto;padding:0 24px}
+.pause-home .pause-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.pause-home .pause-layout video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#234b5e}
+.pause-home .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:750;color:#915037;margin:0 0 12px}
+.pause-home h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(28px,4vw,43px);line-height:1.15;color:#234B5E;margin:0 0 14px}
+.pause-home p{margin:0 0 15px;color:#193f50}
+.pause-home .lead{font-size:23px;line-height:1.4}
+.pause-home .strip{display:flex;gap:22px;flex-wrap:wrap;margin:25px 0;font-size:14px;font-weight:650;color:#193f50}
+.pause-home .cta{display:inline-block;background:#234B5E;color:#fff;font-weight:650;border-radius:6px;padding:13px 22px;text-decoration:none}
+@media(max-width:800px){.pause-home .pause-layout{grid-template-columns:1fr;gap:22px}}
