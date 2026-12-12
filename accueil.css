@@ -335,3 +335,8 @@
 .pause-home .strip{display:flex;gap:22px;flex-wrap:wrap;margin:25px 0;font-size:14px;font-weight:650;color:#193f50}
 .pause-home .cta{display:inline-block;background:#234B5E;color:#fff;font-weight:650;border-radius:6px;padding:13px 22px;text-decoration:none}
 @media(max-width:800px){.pause-home .pause-layout{grid-template-columns:1fr;gap:22px}}
+
+/* Téléphone : bouton « Revenir en haut » plus petit, au bord droit, pour gêner moins les cartes */
+@media (max-width:800px){
+  .retour-haut { right:12px; width:40px; height:40px; font-size:1.05rem; box-shadow:0 6px 16px rgba(0,0,0,.25); }
+}
