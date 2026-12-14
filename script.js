@@ -292,6 +292,17 @@ const experts = {
       "Sa devise : « Structurer. Transmettre. Faire grandir. »"
     ],
     tags:['RAF de transition','Finance d\'entreprise','Pilotage & trésorerie','Formation professionnelle','Coaching professionnel','Montée en compétences']
+  },
+  julie: {
+    photo:'julie-bernamont.webp',
+    name:'Julie Bernamont',
+    role:'Consultante RH, Formatrice & Équicoach',
+    location:'Solliès-Pont (Var)',
+    bio:[
+      "Forte de 10 années d'expérience en Ressources Humaines en entreprise, notamment en tant que Responsable RH et en conseil auprès de structures variées (services, distribution, santé, viticulture), Julie accompagne dirigeants, managers, équipes et particuliers dans le développement de leur potentiel humain et organisationnel. Conseil et ingénierie RH opérationnelle, formation en management et communication, prévention des risques psychosociaux et QVCT.",
+      "Elle allie la rigueur opérationnelle du conseil et de la formation RH à l'équicoaching individuel : une approche plus intuitive et expérientielle, à pied aux côtés du cheval, en séance strictement individuelle, confidentielle et sans prérequis équestre."
+    ],
+    tags:['Conseil RH','Formation & pédagogie','Équicoaching individuel','QVCT','Management','Gestion du stress']
   }
 };
 
@@ -311,7 +322,8 @@ var expertsGeo = {
   melaniea: { lat: 45.8992, lon: 6.1294,  zoom: 9,  ville: "Haute-Savoie" },
   vivitra:  { lat: 48.7016, lon: 2.4163,  zoom: 10, ville: "Vigneux-sur-Seine (Essonne)" },
   julien:   { lat: 48.1173, lon: -1.6778, zoom: 10, ville: "Rennes (Ille-et-Vilaine)" },
-  dorothee: { lat: 50.6365, lon: 3.0700,  zoom: 8,  ville: "Lille (Hauts-de-France) · et en visio" }
+  dorothee: { lat: 50.6365, lon: 3.0700,  zoom: 8,  ville: "Lille (Hauts-de-France) · et en visio" },
+  julie:    { lat: 43.1911, lon: 6.0417,  zoom: 10, ville: "Solliès-Pont (Var)" }
 };
 
 var expertsMap = null;
