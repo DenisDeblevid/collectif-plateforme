@@ -194,7 +194,7 @@ const experts = {
       titre:'Révéler le potentiel de votre lieu',
       accroche:"Derrière chaque lieu, il y a une structure — technique, spatiale, humaine — à révéler pour lui donner tout son potentiel. Vivitra transforme votre aménagement intérieur en un espace qui répond vraiment à vos besoins : bureaux, commerces, restaurants, lieux d'accueil ou de bien-être, logements.",
       vivre:"Architecte d'intérieur et ingénieure en génie civil, elle réunit le regard du designer et la rigueur du bâtiment : des ambiances qui donnent envie de rester, des matériaux choisis avec soin, et de la clarté sur les coûts et les délais.",
-      image:'Vivitra-offre-restaurant.jpg',
+      image:'agir-avec-noria/vivitra-lieu.jpg',
       imageAlt:'Extrait du portfolio de Vivitra : salle de restaurant',
       galerieTitre:'Extraits du portfolio de Vivitra',
       galerie:[
@@ -270,7 +270,7 @@ const experts = {
       titre:'Vos murs racontent qui vous êtes',
       accroche:'Un lieu professionnel est le premier message envoyé à vos collaborateurs et à vos visiteurs. Rémi en fait une image qui vous ressemble : votre logo, vos valeurs, une photo de votre territoire ou un visuel créé avec vos équipes.',
       vivre:'Le visuel est imprimé directement sur le mur, en haute définition, sans papier peint ni sticker. L\'intervention se fait sur place, sans travaux et sans fermer vos locaux.',
-      image:'Empreinte-Verticale-realisation.jpg',
+      image:'agir-avec-noria/remi-murale.jpg',
       imageAlt:'Réalisation Empreinte Verticale : photo du port imprimée sur un mur',
       pourQui:'Les dirigeants, équipes RH et entreprises qui veulent que leurs locaux reflètent leur identité : valeurs, histoire, mission, ou simplement une ambiance qui donne envie de venir travailler. Aussi pour les lieux qui accueillent du public (cabinets, salles de sport, écoles, commerces) et veulent marquer les esprits dès l\'entrée.',
       objectif:'Un mur qui fait sens. Votre logo, vos valeurs, une photo de votre territoire ou un visuel créé avec vos équipes, imprimé directement sur le mur, en haute définition, sans papier peint ni sticker. Un espace où vos collaborateurs se reconnaissent et que vos visiteurs retiennent.',
