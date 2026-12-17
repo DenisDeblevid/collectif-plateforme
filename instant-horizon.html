@@ -53,30 +53,46 @@
 <link rel="stylesheet" href="hero-accueil.css">
 <link rel="stylesheet" href="accueil.css">
 <style>
-.ih-hero{max-width:1180px;margin:0 auto;padding:150px 24px 40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;color:#F4EFE6}
+.ih-page{background:#234B5E;color:#F4EFE6;min-height:100vh;padding-bottom:40px}
+.ih-hero{max-width:1180px;margin:0 auto;padding:150px 24px 40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .ih-hero .nh-eyebrow{color:#E3A47F;letter-spacing:.14em;font-size:.8rem;margin:0 0 14px}
 .ih-hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,64px);margin:0 0 14px;color:#F4EFE6}
-.ih-lead{font-size:1.2rem;font-weight:600;margin:0 0 12px}
-.ih-hero p{margin:0 0 10px;line-height:1.5}
-.ih-meta{color:#E3A47F;margin:0 0 26px !important}
-.ih-cta{display:inline-flex;align-items:center;justify-content:center;background:#B86F4C;color:#F4EFE6;border-radius:0;padding:18px 30px;font-weight:700;text-decoration:none;white-space:nowrap}
+.ih-hero p{margin:0 0 10px;line-height:1.5;color:#F4EFE6}
+.ih-lead{font-size:1.2rem;font-weight:600}
+.ih-meta{color:#E3A47F !important;margin:0 0 26px !important}
+.ih-cta{display:inline-flex;align-items:center;justify-content:center;background:#B86F4C;color:#F4EFE6;border:0;border-radius:0;padding:18px 30px;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 14px 34px rgba(184,111,76,.4)}
+.ih-cta:hover{background:#C77E5A}
 .ih-hero-img img{width:100%;height:auto;border-radius:18px;display:block}
-.ih-block{max-width:1180px;margin:0 auto;padding:40px 24px;color:#F4EFE6;text-align:center}
+.ih-block{max-width:1180px;margin:0 auto;padding:40px 24px;text-align:center}
 .ih-block h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);margin:0 0 28px;color:#F4EFE6}
 .ih-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:left}
-.ih-card{background:#F4EFE6;color:#234B5E;border-radius:16px;padding:24px}
-.ih-card h3{font-family:Georgia,serif;font-weight:400;font-size:1.35rem;margin:0 0 10px}
-.ih-card p{margin:0;font-size:.95rem;line-height:1.5}
-.ih-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:left}
-.ih-steps li{font-size:1.1rem;line-height:1.4;padding:6px 0 0}
-.ih-steps span{display:block;color:#E3A47F;font-family:Georgia,serif;font-size:1.8rem;margin-bottom:6px}
-.ih-form-section{max-width:640px;margin:0 auto;padding:20px 24px 60px}
+.ih-card{background:#F4EFE6;color:#234B5E;border-radius:16px;padding:22px 22px 24px}
+.ih-ico{display:block;height:60px;width:auto;margin:0 0 14px}
+.ih-card h3{font-family:Georgia,serif;font-weight:400;font-size:1.3rem;margin:0 0 10px;color:#234B5E}
+.ih-card p{margin:0;font-size:.95rem;line-height:1.5;color:#234B5E}
+.ih-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
+.ih-steps li{font-size:1.05rem;line-height:1.4;color:#F4EFE6}
+.ih-steps img{height:66px;width:auto;display:block;margin:0 auto 12px}
+.ih-steps span{display:block;color:#E3A47F;font-family:Georgia,serif;font-size:1.3rem;margin-bottom:4px}
+/* fenêtre pivotante : même mécanique que l'accueil */
+.ih-sheet{height:auto !important;max-height:92vh;overflow:auto;max-width:640px;background:#F7F3EC !important;color:#234B5E;margin:auto}
+.ih-sheet.turning{transform:rotateY(90deg) scale(.94) !important}
+.ih-close{position:absolute;top:10px;right:14px;background:none;border:0;font-size:30px;line-height:1;color:#234B5E;cursor:pointer;z-index:2;padding:4px 8px}
+.ih-sheet .tunnel-form{border:0;box-shadow:none;background:transparent;padding:46px 36px 36px;max-width:none;color:#234B5E}
+.ih-sheet .tunnel-form h3,.ih-sheet .tunnel-form p,.ih-sheet label,.ih-sheet .consent-line,.ih-sheet .consent-line span{color:#234B5E !important}
+.ih-sheet input,.ih-sheet select{background:#fff !important;color:#234B5E !important;border:1px solid #C9B9A3 !important;border-radius:6px;padding:10px 12px;width:100%;font:inherit;box-sizing:border-box}
+.ih-sheet .form-group label{display:block;margin-bottom:6px;font-weight:600}
+.ih-sheet .form-status{color:#8A3B1E;font-weight:600}
+.ih-done{padding:70px 36px;text-align:center;color:#234B5E}
+.ih-done h3{font-family:Georgia,serif;font-weight:400;font-size:2rem;margin:0 0 14px;color:#234B5E}
+.ih-done p{font-size:1.1rem;line-height:1.5;margin:0 0 26px;color:#234B5E}
 @media(max-width:900px){.ih-hero{grid-template-columns:1fr;padding-top:120px}.ih-cards{grid-template-columns:1fr 1fr}.ih-steps{grid-template-columns:1fr}}
 @media(max-width:560px){.ih-cards{grid-template-columns:1fr}.ih-cta{white-space:normal;width:100%}}
 </style>
+<noscript><style>.ih-overlay{position:static;opacity:1;visibility:visible;background:none}.ih-sheet{transform:none}</style></noscript>
 </head>
 <body>
-<style>.nr-retour{position:fixed;top:96px;left:16px;z-index:900;background:#234B5E;color:#F4EFE6;border-radius:999px;padding:8px 16px;font:600 14px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}.nr-retour:hover{background:#B86F4C}</style>
+<style>.nr-retour{position:fixed;top:96px;left:16px;z-index:900;background:#F4EFE6;color:#234B5E;border-radius:999px;padding:8px 16px;font:600 14px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}.nr-retour:hover{background:#B86F4C}</style>
 <a class="nr-retour" href="index.html" onclick="if(history.length>1){history.back();return false;}">← Retour à la page précédente</a>
 <!-- NAV -->
 <nav>
@@ -115,7 +131,7 @@
   </ul>
   <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" onclick="toggleNav()"><span></span><span></span><span></span></button>
 </nav>
-<main id="contenu">
+<main id="contenu" class="ih-page">
 <section class="ih-hero">
   <div>
     <p class="nh-eyebrow">ÉCHANGE INDIVIDUEL</p>
@@ -123,32 +139,35 @@
     <p class="ih-lead">Prenez du recul. Clarifiez votre situation. Identifiez vos prochaines étapes.</p>
     <p>Un échange individuel pour faire le point sur vos enjeux, vos difficultés ou vos projets.</p>
     <p class="ih-meta">45 à 60 minutes · En visioconférence</p>
-    <a class="ih-cta" href="#ih-form">Réserver mon Instant Horizon offert →</a>
+    <button type="button" class="ih-cta" onclick="ihOpen()">Réserver mon Instant Horizon offert →</button>
   </div>
-  <div class="ih-hero-img"><img src="Instant-Horizon.webp" alt="Instant Horizon — La porte d'entrée de Noria Horizon"></div>
+  <div class="ih-hero-img"><img src="instant-horizon-porte.jpg" alt="Instant Horizon : la porte d'entrée de Noria Horizon"></div>
 </section>
 
 <section class="ih-block" aria-labelledby="ih-public">
   <h2 id="ih-public">À qui s'adresse Instant Horizon ?</h2>
   <div class="ih-cards">
-    <article class="ih-card"><h3>Dirigeant ou responsable RH</h3><p>Organisation, enjeux humains, transformation.</p></article>
-    <article class="ih-card"><h3>Manager</h3><p>Mobilisation d'équipe, prise de poste, tensions.</p></article>
-    <article class="ih-card"><h3>Entrepreneur ou indépendant</h3><p>Développement, priorités, activité qui stagne.</p></article>
-    <article class="ih-card"><h3>Salarié ou professionnel en transition</h3><p>Évolution, questionnement, reconversion.</p></article>
+    <article class="ih-card"><img class="ih-ico" src="icone-dirigeant.png" alt=""><h3>Dirigeant ou responsable RH</h3><p>Organisation, enjeux humains, transformation.</p></article>
+    <article class="ih-card"><img class="ih-ico" src="icone-manager.png" alt=""><h3>Manager</h3><p>Mobilisation d'équipe, prise de poste, tensions.</p></article>
+    <article class="ih-card"><img class="ih-ico" src="icone-entrepreneur.png" alt=""><h3>Entrepreneur ou indépendant</h3><p>Développement, priorités, activité qui stagne.</p></article>
+    <article class="ih-card"><img class="ih-ico" src="icone-transition.png" alt=""><h3>Salarié ou professionnel en transition</h3><p>Évolution, questionnement, reconversion.</p></article>
   </div>
 </section>
 
 <section class="ih-block" aria-labelledby="ih-deroule">
   <h2 id="ih-deroule">Comment se déroule votre échange ?</h2>
   <ol class="ih-steps">
-    <li><span>1</span>Présentez votre situation.</li>
-    <li><span>2</span>Explorons ensemble vos enjeux.</li>
-    <li><span>3</span>Identifiez vos prochaines actions.</li>
+    <li><img src="icone-etape-1.png" alt="">Présentez votre situation.</li>
+    <li><img src="icone-etape-2.png" alt="">Explorons ensemble vos enjeux.</li>
+    <li><img src="icone-etape-3.png" alt="">Identifiez vos prochaines actions.</li>
   </ol>
 </section>
 
-<section class="ih-form-section">
-  <div class="tunnel-form" id="ih-form">
+<div class="intra-overlay ih-overlay" id="ihOverlay" onclick="if(event.target===this)ihClose()">
+  <div class="intra-sheet ih-sheet" id="ihSheet" role="dialog" aria-modal="true" aria-labelledby="ihFormTitle">
+    <button type="button" class="ih-close" onclick="ihClose()" aria-label="Fermer">×</button>
+    <div id="ihFace">
+      <div class="tunnel-form" id="ih-form">
       <h3>Commencer maintenant</h3>
       <p>Inscription sécurisée · Aucun spam</p>
       <div class="form-group">
@@ -194,7 +213,14 @@
       <label class="consent-line"><input type="checkbox" data-optin> <span>Je souhaite recevoir les actualités et offres de NORIA HORIZON (facultatif, désinscription possible à tout moment).</span></label>
       <button class="btn-copper-full action-key halo-btn" id="ih-btn" onclick="handleFormSubmit(event)">Demander mon Instant Horizon →</button>
       <p class="form-status" id="ih-status" role="status"></p></div>
-</section>
+    </div>
+    <div class="ih-done" id="ihDone" hidden>
+      <h3>Merci</h3>
+      <p>Votre réservation a été bien prise en compte, nous reviendrons vers vous dans les 24 heures.</p>
+      <button type="button" class="ih-cta" onclick="ihClose()">Fermer</button>
+    </div>
+  </div>
+</div>
 </main>
 <footer>
   <div class="footer-brand">
@@ -215,12 +241,25 @@
 </footer>
 <script src="script.js"></script>
 <script src="noel.js"></script>
+
+<script src="accueil.js"></script>
 <script>
+function ihOpen(){ document.getElementById('ihOverlay').classList.add('open'); }
+function ihClose(){ document.getElementById('ihOverlay').classList.remove('open'); }
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') ihClose(); });
+function ihTourner(){
+  var sheet=document.getElementById('ihSheet');
+  sheet.classList.add('turning');
+  setTimeout(function(){
+    document.getElementById('ihFace').hidden=true;
+    document.getElementById('ihDone').hidden=false;
+    sheet.classList.remove('turning');
+  },450);
+}
 function handleFormSubmit(e){
   if(e && e.preventDefault) e.preventDefault();
-  envoyerDemande('ih-form','Instant Horizon',document.getElementById('ih-btn'),document.getElementById('ih-status'),'Demander mon Instant Horizon →');
+  envoyerDemande('ih-form','Instant Horizon',document.getElementById('ih-btn'),document.getElementById('ih-status'),'Demander mon Instant Horizon →',ihTourner);
 }
 </script>
-<script src="accueil.js"></script>
 </body>
 </html>
