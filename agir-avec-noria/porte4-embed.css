@@ -12,3 +12,9 @@
 @media(prefers-reduced-motion:reduce){.noria-p4 .np-link::after,.noria-p4 .np-resource a::after{animation:none;display:none}}
 .noria-p4 .np-link,.noria-p4 .np-resource a{white-space:nowrap}
 @media(max-width:520px){.noria-p4 .np-link,.noria-p4 .np-resource a{font-size:.88rem;padding:11px 16px}}
+
+/* 17/12 : ligne « À la une chez NORIA » descendue, boutons de navigation harmonisés */
+.noria-p4 .np-row{margin:56px 0 22px;min-height:52px;align-items:center}
+.noria-p4 .np-controls{gap:10px}
+.noria-p4 .np-control{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1}
+.noria-p4 .np-controls span[data-np4-counter]{min-width:44px;text-align:center}
