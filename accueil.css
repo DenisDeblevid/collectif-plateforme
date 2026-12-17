@@ -340,3 +340,8 @@
 @media (max-width:800px){
   .retour-haut { right:12px; width:40px; height:40px; font-size:1.05rem; box-shadow:0 6px 16px rgba(0,0,0,.25); }
 }
+
+/* 17/12 : bouton contour sous « Découvrir tous les experts » */
+.visages-btn-outline { display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; margin-top:14px; width:100%; max-width:min(520px,100%); padding:18px 34px; border:2px solid #E3A47F; border-radius:999px; background:transparent; color:#E3A47F; font-family:inherit; font-size:1rem; font-weight:700; letter-spacing:.06em; text-decoration:none; white-space:nowrap; }
+.visages-btn-outline:hover { background:rgba(227,164,127,.12); }
+@media (max-width:760px){ .visages-btn-outline { white-space:normal; font-size:.9rem; padding:16px 18px; } }
