@@ -52,6 +52,19 @@
 <link rel="stylesheet" href="noel.css">
 <link rel="stylesheet" href="hero-accueil.css">
 <link rel="stylesheet" href="accueil.css">
+<style>
+.rs-page{background:#234B5E;color:#F4EFE6;padding:150px 24px 70px;min-height:100vh;box-sizing:border-box}
+.rs-page h1{text-align:center;font-family:Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,64px);margin:0 0 10px;color:#F4EFE6}
+.rs-page .rs-sub{text-align:center;margin:0 0 50px;font-size:1.1rem}
+.rs-grid2{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.rs-card2{background:#F4EFE6;color:#234B5E;border-radius:18px;padding:22px;display:grid;grid-template-columns:minmax(0,42%) 1fr;gap:22px;align-items:stretch}
+.rs-img img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block;min-height:200px}
+.rs-kicker{font-size:.72rem;letter-spacing:.14em;color:#B86F4C;font-weight:700}
+.rs-card2 h2{font-family:Georgia,serif;font-weight:400;font-size:1.7rem;margin:8px 0 10px}
+.rs-card2 p{margin:0;line-height:1.5}
+.rs-btn{display:inline-block;margin-top:18px;background:#B86F4C;color:#F4EFE6;border-radius:999px;padding:12px 22px;text-decoration:none;font-weight:600}
+@media(max-width:760px){.rs-grid2{grid-template-columns:1fr}.rs-card2{grid-template-columns:1fr}.rs-img img{min-height:180px;height:auto}}
+</style>
 </head>
 <body>
 
@@ -107,36 +120,19 @@
 </nav>
 
 <!-- HERO -->
-<main id="contenu">
-<section class="rs-hero" style="padding:150px 24px 40px;max-width:1100px;margin:0 auto;color:#234B5E">
-  <p class="nh-eyebrow" style="margin:0 0 14px;color:#B86F4C">RESSOURCES</p>
-  <h1 class="nh-headline" style="margin:0 0 14px">Ressources &amp; Outils</h1>
-  <p class="nh-intro" style="margin:0">Des ressources pour mieux vous connaître, découvrir de nouvelles pratiques et avancer dans vos projets.</p>
-</section>
-<section class="rs-grid" style="max-width:1100px;margin:0 auto;padding:24px 24px 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px">
-  <article class="rs-card" style="background:#F4EFE6;border-radius:18px;padding:28px;color:#234B5E;display:flex;flex-direction:column;gap:10px">
-    <span style="font-size:.72rem;letter-spacing:.14em;color:#B86F4C;font-weight:700">CONNAISSANCE DE SOI</span>
-    <h2 style="margin:0;font-family:Georgia,serif;font-size:1.5rem">Cartographie Noria</h2>
-    <p style="margin:0">Identifiez vos modes de fonctionnement, vos forces et vos axes de progression.</p>
-    <a href="cartographie.html" style="margin-top:auto;align-self:flex-start;background:#B86F4C;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700">Faire ma cartographie →</a>
-  </article><article class="rs-card" style="background:#F4EFE6;border-radius:18px;padding:28px;color:#234B5E;display:flex;flex-direction:column;gap:10px">
-    <span style="font-size:.72rem;letter-spacing:.14em;color:#B86F4C;font-weight:700">WEBINAIRES GRATUITS</span>
-    <h2 style="margin:0;font-family:Georgia,serif;font-size:1.5rem">La Pause Noria</h2>
-    <p style="margin:0">Chaque mois, échangez avec nos experts et découvrez de nouvelles pratiques professionnelles.</p>
-    <a href="la-pause-noria.html" style="margin-top:auto;align-self:flex-start;background:#B86F4C;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700">Voir les webinaires →</a>
-  </article><article class="rs-card" style="background:#F4EFE6;border-radius:18px;padding:28px;color:#234B5E;display:flex;flex-direction:column;gap:10px">
-    <span style="font-size:.72rem;letter-spacing:.14em;color:#B86F4C;font-weight:700">ÉCHANGE INDIVIDUEL</span>
-    <h2 style="margin:0;font-family:Georgia,serif;font-size:1.5rem">Instant Horizon</h2>
-    <p style="margin:0">Prenez 45 à 60 minutes pour faire le point sur vos enjeux, vos difficultés ou vos projets. Offert, sans engagement.</p>
-    <a href="instant-horizon.html" style="margin-top:auto;align-self:flex-start;background:#B86F4C;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700">Réserver votre moment →</a>
-  </article><article class="rs-card" style="background:#F4EFE6;border-radius:18px;padding:28px;color:#234B5E;display:flex;flex-direction:column;gap:10px">
-    <span style="font-size:.72rem;letter-spacing:.14em;color:#B86F4C;font-weight:700">OUTILS EN ACCÈS LIBRE</span>
-    <h2 style="margin:0;font-family:Georgia,serif;font-size:1.5rem">Bibliothèque Noria</h2>
-    <p style="margin:0">Retrouvez des fiches pratiques, des méthodes et des outils directement utilisables.</p>
-    <a href="agir-avec-noria/ressources.html" style="margin-top:auto;align-self:flex-start;background:#B86F4C;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700">Explorer les ressources →</a>
-  </article>
-</section>
-
+<main id="contenu" class="rs-page">
+<h1>Ressources &amp; Outils</h1>
+<p class="rs-sub">Des outils et des ressources pour avancer dans votre vie professionnelle.</p>
+<div class="rs-grid2">
+  <article class="rs-card2"><div class="rs-img"><img src="cartographie-noria.jpg" alt="Photo de la cartographie Noria" loading="lazy"></div>
+  <div><span class="rs-kicker">CONNAISSANCE DE SOI</span><h2>Cartographie Noria</h2><p>Identifiez vos modes de fonctionnement, vos forces et vos axes de progression.</p><a class="rs-btn" href="cartographie.html">Faire ma cartographie →</a></div></article>
+  <article class="rs-card2"><div class="rs-img"><img src="la-pause-noria-visuel.jpg" alt="La Pause Noria, les webinaires gratuits" loading="lazy"></div>
+  <div><span class="rs-kicker">WEBINAIRES GRATUITS</span><h2>La Pause Noria</h2><p>Chaque mois, échangez avec nos experts et découvrez de nouvelles pratiques professionnelles.</p><a class="rs-btn" href="la-pause-noria.html">Voir les webinaires →</a></div></article>
+  <article class="rs-card2"><div class="rs-img"><img src="instant-horizon-visuel.jpg" alt="Instant Horizon, la porte d'entrée de Noria Horizon" loading="lazy"></div>
+  <div><span class="rs-kicker">ÉCHANGE INDIVIDUEL</span><h2>Instant Horizon</h2><p>Prenez 45 à 60 minutes pour faire le point sur votre situation et vos projets.</p><a class="rs-btn" href="instant-horizon.html">Demander mon Instant Horizon →</a></div></article>
+  <article class="rs-card2"><div class="rs-img"><img src="bibliotheque-noria-visuel.jpg" alt="Bibliothèque Noria, fiches et méthodes" loading="lazy"></div>
+  <div><span class="rs-kicker">OUTILS EN ACCÈS LIBRE</span><h2>Bibliothèque Noria</h2><p>Retrouvez des fiches pratiques, des méthodes et des outils directement utilisables.</p><a class="rs-btn" href="agir-avec-noria/ressources.html">Explorer les ressources →</a></div></article>
+</div>
 </main>
 <footer>
   <div class="footer-brand">
