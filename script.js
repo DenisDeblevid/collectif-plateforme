@@ -679,10 +679,25 @@ function closeAgir(){
   }catch(e){}
   if(fr && agirStack.length > 1){
     agirStack.pop();
-    fr.setAttribute('src', agirStack[agirStack.length - 1]);
+    var cible = agirStack[agirStack.length - 1];
+    agirScrollARetablir = agirMemoScroll[cible] || null;
+    fr.setAttribute('src', cible);
     return;
   }
   ov.classList.remove('open'); document.body.style.overflow = '';
+}
+// Mémorise la position de défilement de chaque page ouverte dans la fenêtre, pour y revenir à la fermeture d'une fiche.
+var agirMemoScroll = {};
+var agirScrollARetablir = null;
+function agirSurveiller(fr){
+  try{
+    var w = fr.contentWindow;
+    if(!w || w.__agirSurveille) return;
+    w.__agirSurveille = true;
+    w.addEventListener('pagehide', function(){
+      try{ agirMemoScroll[agirPathOf(w.location.href)] = w.scrollY; }catch(e){}
+    });
+  }catch(e){}
 }
 window.addEventListener('load', function(){
   var fr = document.getElementById('agirFrame');
@@ -690,6 +705,11 @@ window.addEventListener('load', function(){
   fr.addEventListener('load', function(){
     var p = agirCurrentPath(fr);
     if(p && agirStack.length && p !== agirStack[agirStack.length - 1]) agirStack.push(p);
+    agirSurveiller(fr);
+    if(agirScrollARetablir !== null){
+      var y = agirScrollARetablir; agirScrollARetablir = null;
+      try{ fr.contentWindow.scrollTo(0, y); }catch(e){}
+    }
   });
 });
 document.addEventListener('click', function(e){
