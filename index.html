@@ -68,11 +68,12 @@
 
 /* Version B mobile : photo en haut bord à bord, fondue vers le bas (socle de la roue visible), eyebrow en gros par-dessus */
 @media (max-width:760px){
-  #accueil .nh-hero-photo{position:absolute!important;top:0;left:0;right:0;width:100%;height:320px;margin:0;z-index:0;pointer-events:none}
+  #accueil .nh-hero-photo{position:absolute!important;top:84px;left:0;right:0;width:100%;height:320px;margin:0;z-index:0;pointer-events:none}
   #accueil .nh-hero-photo img{height:100%;object-fit:cover;object-position:50% 50%;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,rgba(0,0,0,.55) 80%,rgba(0,0,0,.3) 92%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 55%,rgba(0,0,0,.55) 80%,rgba(0,0,0,.3) 92%,transparent 100%)}
   #accueil .nh-hero-photo::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,53,69,.85) 0%,rgba(14,53,69,.35) 30%,rgba(14,53,69,0) 60%)}
   #accueil .nh-intro-content{position:relative;padding-top:330px}
   #accueil.nh-hero--graphic .nh-intro-section::after{display:none!important}
+  #accueil.nh-hero--graphic .nh-intro-section{padding-bottom:40px!important}
   #accueil .nh-bottom-area .nh-section-label{font-size:clamp(19px,5.6vw,23px);letter-spacing:.06em;line-height:1.25;margin-bottom:18px}
   #accueil.nh-hero--graphic .nh-eyebrow{position:absolute;top:56px;left:0;font-size:clamp(18px,5.4vw,24px);letter-spacing:.2em;margin:0;color:#F2C9A4;text-shadow:0 2px 14px rgba(14,53,69,.6)}
   #accueil.nh-hero--graphic .nh-eyebrow::before{width:44px}
