@@ -679,25 +679,43 @@ function closeAgir(){
   }catch(e){}
   if(fr && agirStack.length > 1){
     agirStack.pop();
-    var cible = agirStack[agirStack.length - 1];
-    agirScrollARetablir = agirMemoScroll[cible] || null;
-    fr.setAttribute('src', cible);
+    agirAncre = agirDernierLien;
+    fr.setAttribute('src', agirStack[agirStack.length - 1]);
     return;
   }
   ov.classList.remove('open'); document.body.style.overflow = '';
 }
-// Mémorise la position de défilement de chaque page ouverte dans la fenêtre, pour y revenir à la fermeture d'une fiche.
-var agirMemoScroll = {};
-var agirScrollARetablir = null;
+// Ancre : on mémorise le lien « Découvrir » cliqué dans la liste, pour revenir sur cette carte à la fermeture de la fiche.
+var agirDernierLien = null;
+var agirAncre = null;
 function agirSurveiller(fr){
   try{
     var w = fr.contentWindow;
     if(!w || w.__agirSurveille) return;
     w.__agirSurveille = true;
-    w.addEventListener('pagehide', function(){
-      try{ agirMemoScroll[agirPathOf(w.location.href)] = w.scrollY; }catch(e){}
-    });
+    w.addEventListener('click', function(e){
+      var a = e.target && e.target.closest && e.target.closest('a[href]');
+      if(a) agirDernierLien = a.getAttribute('href');
+    }, true);
   }catch(e){}
+}
+function agirRetrouverCarte(fr){
+  if(agirAncre === null) return;
+  var href = agirAncre, essais = 0;
+  var timer = setInterval(function(){
+    essais++;
+    try{
+      var liens = fr.contentDocument.querySelectorAll('a[href]');
+      for(var i = 0; i < liens.length; i++){
+        if(liens[i].getAttribute('href') === href){
+          liens[i].scrollIntoView({block:'center'});
+          clearInterval(timer); return;
+        }
+      }
+    }catch(e){ clearInterval(timer); return; }
+    if(essais > 30) clearInterval(timer);
+  }, 100);
+  agirAncre = null;
 }
 window.addEventListener('load', function(){
   var fr = document.getElementById('agirFrame');
@@ -706,10 +724,7 @@ window.addEventListener('load', function(){
     var p = agirCurrentPath(fr);
     if(p && agirStack.length && p !== agirStack[agirStack.length - 1]) agirStack.push(p);
     agirSurveiller(fr);
-    if(agirScrollARetablir !== null){
-      var y = agirScrollARetablir; agirScrollARetablir = null;
-      try{ fr.contentWindow.scrollTo(0, y); }catch(e){}
-    }
+    agirRetrouverCarte(fr);
   });
 });
 document.addEventListener('click', function(e){
