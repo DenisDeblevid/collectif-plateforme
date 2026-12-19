@@ -443,9 +443,16 @@ function openModal(id){
   document.body.style.overflow='hidden';
 }
 
+var agirRetourAncre = null;
 function closeModal(){
   document.getElementById('modalOverlay').classList.remove('open');
   document.body.style.overflow='';
+  // Fiche ouverte depuis une liste (savoir-faire, accompagnements) : on rouvre la liste sur la carte cliquée.
+  if(agirRetourAncre){
+    var r = agirRetourAncre; agirRetourAncre = null;
+    agirAncre = r.ancre;
+    openAgir(r.page);
+  }
 }
 function closeModalOnBg(e){ if(e.target===document.getElementById('modalOverlay')) closeModal(); }
 
