@@ -120,7 +120,7 @@
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a[href]'); if(!a) return;
     var m = a.getAttribute('href').match(/^\/#offre-([a-z]+)$/);
-    if(m){ e.preventDefault(); p.closeAgir(); setTimeout(function(){ p.openOffre(m[1]); }, 350); }
+    if(m){ e.preventDefault(); p.agirRetourAncre = { page: location.pathname, ancre: a.getAttribute('href') }; p.closeAgir(); setTimeout(function(){ p.openOffre(m[1]); }, 350); }
     var h = a.getAttribute('href');
     if(/^contact\.html/.test(h) && typeof p.openDevisNoria === 'function'){
       e.preventDefault();
