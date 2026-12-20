@@ -346,3 +346,10 @@
 .visages-btn-outline { margin-top:18px; padding:20px 34px; border:2px solid #E3A47F; background:transparent; color:#E3A47F; font-family:inherit; font-size:1rem; font-weight:700; letter-spacing:.06em; text-decoration:none; align-items:center; justify-content:center; white-space:nowrap; }
 .visages-btn-outline:hover { background:rgba(227,164,127,.12); }
 @media (max-width:760px){ .visages-btn-outline { white-space:normal; font-size:.9rem; padding:18px 14px; } }
+
+/* Héros ordinateur : tout le bloc tient dans l'écran (20/12/2026) */
+@media (min-width:1025px){
+  #accueil .nh-bottom-area{margin-top:26px!important;padding-top:8px!important}
+  #accueil .nh-intro-section{padding-bottom:0!important}
+  #accueil .nh-path{padding:16px 20px 13px!important;gap:6px!important}
+}
