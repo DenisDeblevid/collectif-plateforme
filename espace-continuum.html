@@ -393,7 +393,7 @@ footer.foot .soc a{color:var(--sand);text-decoration:none;margin-left:14px;font-
           <aside class="hero-aide">
             <span class="qmark" aria-hidden="true">?</span>
             <p>Vous ne savez pas par où commencer ?</p>
-            <a class="btn copper" href="mailto:noriahorizoncontacts@gmail.com?subject=Question%20sur%20mon%20espace%20Continuum" target="_blank" rel="noopener">Contactez-nous</a>
+            <a class="btn copper" href="mailto:contact@noriahorizon.fr?subject=Question%20sur%20mon%20espace%20Continuum" target="_blank" rel="noopener">Contactez-nous</a>
           </aside>
         </section>
 
@@ -972,8 +972,8 @@ document.getElementById('dlgForm').addEventListener('submit', function(e){
     var sujet = 'Ask NORIA – ' + selC.value + ' – ' + p + ' ' + n;
     var corps = 'Prénom : ' + p + '\nNom : ' + n + '\nE-mail : ' + em + '\nType de Continuum : ' + selC.value + '\n\nQuestion :\n' + msgAsk;
     st.className = 'status ok';
-    st.textContent = "Votre messagerie s'ouvre : envoyez le message pour que votre question nous parvienne. Si rien ne s'ouvre, écrivez-nous à noriahorizoncontacts@gmail.com.";
-    window.location.href = 'mailto:noriahorizoncontacts@gmail.com?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps);
+    st.textContent = "Votre messagerie s'ouvre : envoyez le message pour que votre question nous parvienne. Si rien ne s'ouvre, écrivez-nous à contact@noriahorizon.fr.";
+    window.location.href = 'mailto:contact@noriahorizon.fr?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps);
     return;
   }
   var data = new URLSearchParams();
@@ -991,7 +991,7 @@ document.getElementById('dlgForm').addEventListener('submit', function(e){
       if(dlgType.indexOf('Ask') === 0){ btn.disabled = true; setTimeout(closeDlg, 2200); }
     })
     .catch(function(){
-      st.className = 'status err'; st.textContent = "L'envoi n'a pas abouti. Réessayez, ou écrivez-nous à noriahorizoncontacts@gmail.com.";
+      st.className = 'status err'; st.textContent = "L'envoi n'a pas abouti. Réessayez, ou écrivez-nous à contact@noriahorizon.fr.";
       btn.disabled = false; btn.textContent = 'Envoyer';
     });
 });

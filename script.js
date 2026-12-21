@@ -5,7 +5,7 @@ const experts = {
     role:'Cofondateur de NORIA HORIZON · Formateur en management, communication, IA · Consultant RH',
     location:'Hauts-de-France (France entière)',
     phone:'+33 6 29 34 09 64',
-    email:'noriahorizoncontacts@gmail.com',
+    email:'contact@noriahorizon.fr',
     bio:[
       "« Comprendre ce qui se joue. Faire grandir ce qui compte. »",
       "J’accompagne dirigeants, managers, équipes RH et collaborateurs dans des contextes où il faut à la fois prendre du recul, développer les compétences et remettre du mouvement.",
@@ -493,7 +493,7 @@ function envoyerDemande(boxId, type, btn, status, labelBtn, onDone){
     })
     .catch(function(){
       status.className = 'form-status err';
-      status.textContent = "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez, ou écrivez-nous à noriahorizoncontacts@gmail.com.";
+      status.textContent = "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez, ou écrivez-nous à contact@noriahorizon.fr.";
       btn.disabled = false; btn.textContent = labelBtn;
     });
 }
@@ -1075,7 +1075,7 @@ function openOffre(id){
   var actions = o
     ? '<div class="offre-actions">' +
         (e.phone
-          ? '<a class="offre-action-main" href="' + (o.reserverUrl || ('mailto:noriahorizoncontacts@gmail.com?subject=' + encodeURIComponent(o.titre))) + '" target="_blank" rel="noopener">' + (o.reserverLabel || 'Réserver ma place') + '</a>'
+          ? '<a class="offre-action-main" href="' + (o.reserverUrl || ('mailto:contact@noriahorizon.fr?subject=' + encodeURIComponent(o.titre))) + '" target="_blank" rel="noopener">' + (o.reserverLabel || 'Réserver ma place') + '</a>'
           : '<a class="offre-action-main" href="#" onclick="closeModal();openContactExpert(\'' + id + '\', \'' + String(o.titre).replace(/'/g, "\\'") + '\');return false;">' + (o.reserverLabel || 'Réserver ma place') + '</a>') +
         (o.pdf ? '<a class="offre-action" href="' + o.pdf + '" target="_blank" rel="noopener">Télécharger le programme (PDF)</a>' : '') +
         (e.phone ? '<a class="offre-action" href="tel:' + String(e.phone).replace(/\s/g, '') + '">Appeler · ' + e.phone + '</a>' : '') +
