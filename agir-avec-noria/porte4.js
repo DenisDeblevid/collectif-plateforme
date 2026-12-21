@@ -104,7 +104,7 @@
       ];
       const subject = 'Demande NORIA HORIZON — ' + fields.get('offre');
       // Intentionally a mailto: no phantom server-side submission or success message.
-      window.location.href = `mailto:noriahorizoncontacts@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      window.location.href = `mailto:contact@noriahorizon.fr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
     });
   }
 })();
